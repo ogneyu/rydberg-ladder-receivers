@@ -1,0 +1,30 @@
+
+== read-out chain ==
+  eta 0.8, r_el (Johnson + TIA vs LO shot) 0.149, r_LO (LO RIN after CMRR) 0.054 -> shot noise x 1.504 (+1.77 dB)
+  BBR one-component field PSD: 6.945 GHz 6.78e-15, 37.367 GHz 1.96e-13, 34.926 GHz 1.72e-13 (V/m)^2/Hz
+  QPN (SQL estimate) field PSD: mu34 2.2e-18, mu45 4.6e-18, mu56 6.4e-18 (V/m)^2/Hz
+[MATCH] kappa_E of noise.Point vs ser.kE_fast at the 18 SER optima | expected: same | sim: max rel. diff 3.2e-14
+[MATCH] DC gains of laser-detuning / Omega_p,c / MW in-phase + quadrature operators vs finite difference, 6 optima (quadrature gains vanish at DC: one phase per ladder step is a gauge) | expected: same | sim: max rel. diff 8.2e-06
+
+== rms field for 16-QAM SER = 1e-3 at the SHOT-NOISE optima (not re-optimised); dB relative to shot only ==
+  B = 1 MHz
+    4L   shot    2.465 | full   48.614 mV/m (+25.90 dB) | laser frequency 100%, shot 0%, detector (eta, electronics, LO RIN) 0%
+    5L   shot    5.152 | full   36.508 mV/m (+17.01 dB) | laser frequency 95%, shot 2%, BBR, signal step 2%
+    6La  shot    4.076 | full   30.851 mV/m (+17.58 dB) | laser frequency 95%, BBR, signal step 2%, shot 2%
+    6Lb  shot    3.572 | full   29.503 mV/m (+18.34 dB) | laser frequency 95%, BBR, signal step 3%, shot 1%
+    5Lc  shot    2.429 | full   47.022 mV/m (+25.74 dB) | laser frequency 100%, shot 0%, detector (eta, electronics, LO RIN) 0%
+    6Lc  shot    2.423 | full   46.696 mV/m (+25.70 dB) | laser frequency 100%, shot 0%, detector (eta, electronics, LO RIN) 0%
+  B = 5 MHz
+    4L   shot    4.803 | full  134.712 mV/m (+28.96 dB) | laser frequency 100%, shot 0%, detector (eta, electronics, LO RIN) 0%
+    5L   shot   19.867 | full   26.992 mV/m ( +2.66 dB) | shot 54%, detector (eta, electronics, LO RIN) 27%, BBR, signal step 15%
+    6La  shot   19.867 | full   26.992 mV/m ( +2.66 dB) | shot 54%, detector (eta, electronics, LO RIN) 27%, BBR, signal step 15%
+    6Lb  shot   19.599 | full  347.937 mV/m (+24.99 dB) | laser frequency 99%, shot 0%, detector (eta, electronics, LO RIN) 0%
+    5Lc  shot    4.220 | full  117.353 mV/m (+28.88 dB) | laser frequency 100%, shot 0%, detector (eta, electronics, LO RIN) 0%
+    6Lc  shot    4.028 | full  110.892 mV/m (+28.80 dB) | laser frequency 100%, shot 0%, detector (eta, electronics, LO RIN) 0%
+  B = 20 MHz
+    4L   shot   41.120 | full  446.032 mV/m (+20.71 dB) | laser frequency 99%, shot 1%, detector (eta, electronics, LO RIN) 0%
+    5L   shot  141.436 | full  936.614 mV/m (+16.42 dB) | laser frequency 97%, shot 2%, detector (eta, electronics, LO RIN) 1%
+    6La  shot  141.436 | full  936.614 mV/m (+16.42 dB) | laser frequency 97%, shot 2%, detector (eta, electronics, LO RIN) 1%
+    6Lb  shot  128.901 | full 1121.102 mV/m (+18.79 dB) | laser frequency 98%, shot 1%, detector (eta, electronics, LO RIN) 1%
+    5Lc  shot   40.262 | full  441.101 mV/m (+20.79 dB) | laser frequency 99%, shot 1%, detector (eta, electronics, LO RIN) 0%
+    6Lc  shot   39.637 | full  437.089 mV/m (+20.85 dB) | laser frequency 99%, shot 1%, detector (eta, electronics, LO RIN) 0%

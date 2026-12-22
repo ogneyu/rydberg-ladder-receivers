@@ -1,0 +1,109 @@
+
+== ARC: registry literals and candidate 6th levels ==
+[MATCH] registry vs live ARC (dipoles, frequencies, decay rates) | expected: agree | sim: agree to < 1e-4
+   candidate |6> coupled to 48S1/2 m1/2 (dipole >= 100 e a0), all fields must stay clear of other transitions:
+   state     m6   q  dir  f (GHz)  dipole   nearest crosstalk (GHz)        separation from the other fields
+   48P1/2   +0.5 +0 up    34.926   764.5    1.759 (AUX 6.945 on 48P1/2 -> 47D3/2)    2.44
+   48P1/2   -0.5 -1 up    34.926  1081.2    1.759 (AUX 6.945 on 48P1/2 -> 47D3/2)    2.44
+   47P3/2   -0.5 +1 dn    40.208   687.6    0.238 (AUX 6.945 on 47P3/2 -> 46D3/2)    2.84
+   47P3/2   +0.5 +0 dn    40.208   972.5    0.186 (new field on 47P3/2 -> 47S1/2)    2.84
+   47P3/2   +1.5 -1 dn    40.208  1191.0    0.491 (AUX 6.945 on 47P3/2 -> 46D5/2)    2.84
+   47P1/2   -0.5 +1 dn    42.820   928.7    0.239 (new field on 47D5/2 -> 44F5/2)    5.45
+   47P1/2   +0.5 +0 dn    42.820   656.7    0.043 (SIG 37.367 on 47P1/2 -> 47S1/2)    5.45
+   49P1/2   -0.5 -1 up   107.593   117.7    0.071 (SIG 37.367 on 49P1/2 -> 50S1/2)   70.23
+   49P3/2   +1.5 +1 up   109.876   161.3    0.449 (AUX 6.945 on 49P3/2 -> 48D5/2)   72.51
+   49P3/2   +0.5 +0 up   109.876   131.7    0.449 (AUX 6.945 on 49P3/2 -> 48D5/2)   72.51
+   46P3/2   +0.5 +0 dn   123.330   130.5    0.131 (new field on 47D5/2 -> 43F5/2)   85.96
+   46P3/2   +1.5 -1 dn   123.330   159.8    0.131 (new field on 47D5/2 -> 43F7/2)   85.96
+   46P1/2   -0.5 +1 dn   126.132   139.0    2.802 (new field on 48S1/2 -> 46P3/2)   88.77
+[INFO] chosen 6th level | expected: strong dipole, >= 1 GHz clearance | sim: 48P1/2 m=-0.5 (q=-1), 34.926 GHz, 1081 e a0, clearance 1.76 GHz | criterion: dipole x min(clearance, 2 GHz)
+
+== Model checks ==
+[MATCH] density-matrix validity 4L (30 random controls) | expected: valid | sim: herm 4.0e-15, trace 2.2e-16, min eig 0.0e+00, residual 1.1e-16
+[MATCH] density-matrix validity 5L (30 random controls) | expected: valid | sim: herm 2.0e-15, trace 2.2e-16, min eig 0.0e+00, residual 7.9e-17
+[MATCH] density-matrix validity 6La (30 random controls) | expected: valid | sim: herm 3.0e-15, trace 2.2e-16, min eig 0.0e+00, residual 1.8e-16
+[MATCH] density-matrix validity 6Lb (30 random controls) | expected: valid | sim: herm 2.5e-15, trace 2.2e-16, min eig 0.0e+00, residual 1.1e-16
+[MATCH] density-matrix validity 5Lc (30 random controls) | expected: valid | sim: herm 2.2e-15, trace 2.2e-16, min eig 0.0e+00, residual 8.1e-17
+[MATCH] density-matrix validity 6Lc (30 random controls) | expected: valid | sim: herm 3.0e-15, trace 2.2e-16, min eig 0.0e+00, residual 8.3e-17
+[MATCH] 5L == mc-raqr-5level operators5/transfer5 (ARC decay, transit off), 20 random points | expected: identical | sim: max rel diff 0.0e+00 | rho21 and Re/Im gains at DC, 10 kHz, 1 MHz, 10 MHz
+[MATCH] 4L == mc-raqr-5level operators4 (ARC decay, transit off), 20 random points | expected: identical | sim: max rel diff 0.0e+00
+[MATCH] 6La with Omega_b = 0 reduces to 5L (transit off) | expected: identical | sim: max rel diff 1.5e-10
+[MATCH] 6La continuity, Omega_b/2pi = 10 Hz (transit off) | expected: -> 5L | sim: max rel diff 3.8e-05 | continuous because every Rydberg level decays
+[INFO] 6La, Omega_b/2pi = 1 kHz (transit off) | expected: - | sim: max rel diff 3.9e-01 | kHz dressing competes with kHz Rydberg decay
+[MATCH] 6La with Omega_b = 0 reduces to 5L (transit on) | expected: identical | sim: max rel diff 5.4e-09
+[MATCH] 6La continuity, Omega_b/2pi = 10 Hz (transit on) | expected: -> 5L | sim: max rel diff 5.0e-09 | continuous because every Rydberg level decays
+[INFO] 6La, Omega_b/2pi = 1 kHz (transit on) | expected: - | sim: max rel diff 5.0e-05 | transit (171 kHz) dominates the kHz scale
+[MATCH] 6Lc and 5Lc with dressings off reduce to 4L (transit on) | expected: identical | sim: max rel diff 8.2e-12
+   Rydberg population at the MC-RAQR large baseline (Oa, Da, Oy) = (6, 20, 10) MHz [transit off]: 0.788
+   Rydberg population at the MC-RAQR large baseline (Oa, Da, Oy) = (6, 20, 10) MHz [transit on]: 0.626
+
+== Random screening (same cell, lasers, ARC decays, read-out, MW limits) ==
+   MW Rabi in [0.1, 40] MHz (log-uniform), |Delta| <= 30 MHz; read-out BCOD opt phase
+   [transit] 4L: 600 points in 9 s
+   [transit] 5L: 2500 points in 46 s
+   [transit] 6La: 4000 points in 90 s
+   [transit] 6Lb: 4000 points in 90 s
+   [transit] 5Lc: 2500 points in 41 s
+   [transit] 6Lc: 4000 points in 97 s
+   [notransit] 4L: 600 points in 7 s
+   [notransit] 5L: 2500 points in 37 s
+   [notransit] 6La: 4000 points in 91 s
+   [notransit] 6Lb: 4000 points in 89 s
+   [notransit] 5Lc: 2500 points in 38 s
+   [notransit] 6Lc: 4000 points in 88 s
+
+== Comparison of the architectures (best of the random screening) ==
+
+   --- physics variant: transit (gamma_transit/2pi = 171 kHz, L = 1 cm) ---
+   best DC kappa_E (m/V) with flat (+-3 dB) band >= target
+   target            4L          5L         6La         6Lb         5Lc         6Lc
+     0.5 MHz  2.885e-01   1.517e-01   1.088e-01   1.290e-01   2.952e-01   2.944e-01
+     1.0 MHz  2.834e-01   1.004e-01   5.785e-02   4.146e-02   2.952e-01   2.944e-01
+     2.0 MHz  2.834e-01   4.143e-02   4.389e-02   3.183e-02   2.904e-01   2.894e-01
+     5.0 MHz  2.273e-01   4.143e-02   3.842e-02   1.327e-02   2.649e-01   2.818e-01
+    10.0 MHz          -   1.930e-02   1.834e-02   7.365e-05   1.581e-01   2.398e-01
+    20.0 MHz          -           -           -           -           -           -
+   shot-noise-limited capacity (Mbit/s), signal field E = 1 mV/m, best operating point per B
+   B                 4L          5L         6La         6Lb         5Lc         6Lc   6La/5L 6Lb/5L 6Lc/4L 5Lc/4L
+     0.5 MHz      1.888       1.058       1.410       0.772       1.995       1.960     1.33   0.73   1.04   1.06
+     1.0 MHz      3.035       1.353       1.211       0.953       3.487       3.423     0.89   0.70   1.13   1.15
+     2.0 MHz      5.462       0.880       0.849       0.761       5.592       6.018     0.97   0.86   1.10   1.02
+     5.0 MHz     12.132       1.399       3.231       2.137      12.593      12.472     2.31   1.53   1.03   1.04
+    10.0 MHz     14.119       1.964       3.549       2.117      13.815      14.153     1.81   1.08   1.00   0.98
+    20.0 MHz      9.806       1.090       2.100       1.183       9.594       9.925     1.93   1.09   1.01   0.98
+   shot-noise-limited capacity (Mbit/s), signal field E = 0.01 mV/m, best operating point per B
+   B                 4L          5L         6La         6Lb         5Lc         6Lc   6La/5L 6Lb/5L 6Lc/4L 5Lc/4L
+     0.5 MHz      0.001       0.000       0.001       0.000       0.001       0.001     2.14   0.59   1.15   1.22
+     1.0 MHz      0.001       0.000       0.000       0.000       0.002       0.002     1.31   0.64   1.44   1.53
+     2.0 MHz      0.002       0.000       0.000       0.000       0.002       0.003     1.30   0.80   1.33   1.14
+     5.0 MHz      0.007       0.000       0.001       0.000       0.008       0.008     2.98   1.53   1.20   1.18
+    10.0 MHz      0.006       0.000       0.001       0.000       0.006       0.006     2.16   1.10   0.99   0.93
+    20.0 MHz      0.003       0.000       0.000       0.000       0.003       0.003     2.16   1.10   0.99   0.93
+   -> results/ladder6/compare_transit.png
+
+   --- physics variant: notransit (gamma_transit/2pi = 0 kHz, L = 10 cm) ---
+   best DC kappa_E (m/V) with flat (+-3 dB) band >= target
+   target            4L          5L         6La         6Lb         5Lc         6Lc
+     0.5 MHz  3.236e+01   2.979e+00   3.016e+00   9.223e+00   3.508e+01   3.548e+01
+     1.0 MHz  3.236e+01   2.675e+00   2.985e+00   9.223e+00   3.037e+01   3.471e+01
+     2.0 MHz  2.935e+01   1.709e+00   2.133e+00   9.223e+00   2.754e+01   2.779e+01
+     5.0 MHz  1.768e+00   2.405e-01   3.169e-01   1.039e-01   3.824e+00   2.439e+00
+    10.0 MHz          -   3.954e-02   7.408e-03   2.282e-04   5.322e-01   1.964e+00
+    20.0 MHz          -           -           -           -           -           -
+   shot-noise-limited capacity (Mbit/s), signal field E = 1 mV/m, best operating point per B
+   B                 4L          5L         6La         6Lb         5Lc         6Lc   6La/5L 6Lb/5L 6Lc/4L 5Lc/4L
+     0.5 MHz      8.561       6.848       6.358       6.961       9.266       9.168     0.93   1.02   1.07   1.08
+     1.0 MHz     16.301      11.557      12.054      12.532      17.645      17.707     1.04   1.08   1.09   1.08
+     2.0 MHz     31.737      22.119      23.520      23.480      32.209      33.755     1.06   1.06   1.06   1.01
+     5.0 MHz     77.071      51.138      50.382      63.003      76.795      76.713     0.99   1.23   1.00   1.00
+    10.0 MHz    135.523     105.082      97.618      95.860     133.212     132.779     0.93   0.91   0.98   0.98
+    20.0 MHz    185.487     119.652     126.251     103.784     178.018     182.228     1.06   0.87   0.98   0.96
+   shot-noise-limited capacity (Mbit/s), signal field E = 0.01 mV/m, best operating point per B
+   B                 4L          5L         6La         6Lb         5Lc         6Lc   6La/5L 6Lb/5L 6Lc/4L 5Lc/4L
+     0.5 MHz      1.966       0.858       0.627       0.934       2.649       2.560     0.73   1.09   1.30   1.35
+     1.0 MHz      3.254       1.073       0.924       1.193       4.458       4.537     0.86   1.11   1.39   1.37
+     2.0 MHz      5.668       1.480       2.419       1.280       6.344       7.624     1.64   0.87   1.35   1.12
+     5.0 MHz     13.618       3.306       3.688       5.576      13.360      13.281     1.12   1.69   0.98   0.98
+    10.0 MHz     16.159       4.904       5.766       4.851      16.414      16.076     1.18   0.99   0.99   1.02
+    20.0 MHz     12.325       2.915       5.261       3.515      17.848      14.306     1.80   1.21   1.16   1.45
+   -> results/ladder6/compare_notransit.png

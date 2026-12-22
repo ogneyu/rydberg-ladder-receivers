@@ -1,0 +1,26 @@
+
+== Dual-band 6-level receiver (variant transit, E = 1 mV/m per band, L = 1 cm) ==
+   band A: 47D5/2-48P3/2 (6.945 GHz, LO_A); AUX 48P3/2-48S1/2 (O_45); band B: 48S1/2-48P1/2 (34.93 GHz, LO_B)
+   baselines: 4L (band A only), 4LB = 6S-6P-48S-48P1/2 (band B only); each optimised over controls, optical LO phase and IF band
+   B = 1 MHz per band, single-band optima C* (Mbit/s):
+     4L   band A, IF low : C* =   3.536; controls (MHz) O_LO34=0.599 D_LO34=-0.771
+     4L   band A, IF high: C* =   4.723; controls (MHz) O_LO34=1.1 D_LO34=-1.54
+     4LB  band B, IF low : C* =   2.237; controls (MHz) O_LO34=0.6 D_LO34=-0.773
+     4LB  band B, IF high: C* =   3.299; controls (MHz) O_LO34=1.1 D_LO34=1.55
+     6Ld objective 'sum': C_A =   4.745 (IF high, 1.00 x C*_A), C_B =   0.000 (IF low, 0.00 x C*_B), sum =   4.745 Mbit/s; optical LO phase 67.5 deg, probe field transmission 0.06
+        controls (MHz) O_LO34=1.13 D_LO34=-1.52 O_dress45=0.158 D_dress45=-10.1 O_dress56=40 D_dress56=30
+        sum / (two full-power cells 6.960) = 0.68; sum / (two half-power cells 5.313) = 0.89
+     6Ld objective 'fair': C_A =   0.788 (IF low, 0.22 x C*_A), C_B =   0.733 (IF high, 0.22 x C*_B), sum =   1.522 Mbit/s; optical LO phase 22.5 deg, probe field transmission 0.06
+        controls (MHz) O_LO34=2.66 D_LO34=12.4 O_dress45=29.7 D_dress45=-0.308 O_dress56=3.92 D_dress56=14.3
+        sum / (two full-power cells 6.835) = 0.22; sum / (two half-power cells 5.119) = 0.30
+   B = 5 MHz per band, single-band optima C* (Mbit/s):
+     4L   band A, IF low : C* =  12.638; controls (MHz) O_LO34=2.41 D_LO34=-3.94
+     4L   band A, IF high: C* =  14.132; controls (MHz) O_LO34=4.14 D_LO34=7.67
+     4LB  band B, IF low : C* =   7.651; controls (MHz) O_LO34=2.4 D_LO34=-3.98
+     4LB  band B, IF high: C* =   8.723; controls (MHz) O_LO34=3.86 D_LO34=7.11
+     6Ld objective 'sum': C_A =  14.132 (IF high, 1.00 x C*_A), C_B =   0.000 (IF low, 0.00 x C*_B), sum =  14.132 Mbit/s; optical LO phase 90.0 deg, probe field transmission 0.05
+        controls (MHz) O_LO34=4.14 D_LO34=-7.67 O_dress45=0.0001 D_dress45=-30 O_dress56=0.0001 D_dress56=-27.5
+        sum / (two full-power cells 21.783) = 0.65; sum / (two half-power cells 15.567) = 0.91
+     6Ld objective 'fair': C_A =   5.129 (IF high, 0.36 x C*_A), C_B =   2.773 (IF low, 0.36 x C*_B), sum =   7.902 Mbit/s; optical LO phase 67.5 deg, probe field transmission 0.06
+        controls (MHz) O_LO34=5.24 D_LO34=1.12 O_dress45=11.8 D_dress45=-23.2 O_dress56=40 D_dress56=-0.996
+        sum / (two full-power cells 21.783) = 0.36; sum / (two half-power cells 15.567) = 0.51

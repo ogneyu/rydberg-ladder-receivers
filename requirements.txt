@@ -1,0 +1,5 @@
+numpy>=2.2
+scipy>=1.15
+matplotlib>=3.10
+# optional: needed only for the ARC cross-checks (`run_figs arc`, `ladder6.design levels`)
+ARC-Alkali-Rydberg-Calculator>=3.10

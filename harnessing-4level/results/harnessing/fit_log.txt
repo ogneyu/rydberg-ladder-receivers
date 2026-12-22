@@ -1,0 +1,11 @@
+
+== Fit track: optical depth and noise-model choices fitted to the paper, out-of-sample tests ==
+  [INFO] F1 optical-depth scale s fitted to Fig.6(a) P_out(0.2 MHz), P_out(8 MHz) (2 targets, 1 parameter): paper = s = 1 (printed N0, L) | sim = s = 0.1885 (each point alone: 0.8575 / 0.1815) -> alpha = 3.36 (was 17.84) | P_out = 1.72e-05 / 3.27e-06 W vs 8.8e-6 / 3.5e-6; equivalent to L = 1.88 mm or N0 = 9.22e+09 cm^-3
+  [INFO] OOS argmax |dP_out/dOmega| with fitted s: paper = 4.67 MHz (QuTiP, Fig.6a) | sim = 2.67 MHz (s = 1: 1.31) | alpha -> 0 limit is Gamma/sqrt3 = 4.23 MHz, so 4.67 is out of reach for any s
+  [INFO] OOS Fig.3 P_out scale with fitted s: paper = z axis 0..1e-5 W | sim = max 1.63e-05 W (s = 1: ~7.6e-6)
+  [INFO] OOS 2nd harmonic at Omega_LO,opt, Omega_RF = 0.5 MHz, fitted s: paper = vanishes | sim = |P2|/|P1| = 0.059 (s = 1: 0.199) | smaller alpha reduces, but does not remove, the exponential term
+  [INFO] F2 Omega_p needed for argmax 4.67 MHz (Fig.6a, lower bound alpha -> 0): paper = 8 MHz printed | sim = >= 8.72 MHz
+  [INFO] F2 Omega_p needed for EIT FWHM = 2 MHz (Fig.4 dashed loci): paper = 8 MHz printed | sim = 3.79 MHz
+  [MISMATCH] F2 one Omega_p for both figures?: paper = - | sim = no: 8.72 vs 3.79 MHz (factor 2.3) | Fig.4 and Fig.6(a) imply different linewidths: not fixable by any single parameter value
+  [MISMATCH] F3 LO-dressed advantage over 24 class-D noise choices (theta mode, h/hbar, T2 rule, F_conv): paper = +35..+40 dB | sim = range -62.8 .. -55.7 dB; closest -55.7 dB with ('heterodyne', True, '2/Gamma', 1.0) | the gap is set by the dimensionally inconsistent eq.(52), not by the free choices (OPEN_ISSUES H6)
+   fitted set saved to results/harnessing/fit_params.npy: od_scale=0.1884951148477609, noise_choice=('heterodyne', True, '2/Gamma', 1.0)

@@ -1,0 +1,94 @@
+  linewidth 0.1 kHz: 4L 15.747, 5L 71.995, 6La 70.569, 6Lb 43.884, 5Lc 15.726, 6Lc 15.485 mV/m
+  linewidth 1 kHz: 4L 15.747, 5L 145.524, 6La 144.417, 6Lb 105.863, 5Lc 15.734, 6Lc 15.574 mV/m
+  linewidth 10 kHz: 4L 15.747, 5L 427.969, 6La 425.960, 6Lb 145.135, 5Lc 15.744, 6Lc 15.702 mV/m
+  linewidth 100 kHz: 4L 15.748, 5L 1029557.068, 6La 904367.454, 6Lb 145.135, 5Lc 15.747, 6Lc 15.747 mV/m
+
+== B = 5 MHz, full noise, full_d optima: SER formula (noise only) / formula (noise + distortion) / linear-channel MC / master-equation MC ==
+  4L    4-QAM E    3.065 mV/m SINR   4.4 dB | SER 9.3e-02 / 9.3e-02 / 9.4e-02 / 9.4e-02 | distortion 8.4e-03
+  4L    4-QAM E    3.643 mV/m SINR   5.9 dB | SER 4.8e-02 / 4.8e-02 / 4.8e-02 / 4.9e-02 | distortion 1.0e-02
+  4L    4-QAM E    4.329 mV/m SINR   7.4 dB | SER 1.9e-02 / 1.9e-02 / 1.9e-02 / 2.0e-02 | distortion 1.2e-02
+  4L    4-QAM E    5.145 mV/m SINR   8.9 dB | SER 5.4e-03 / 5.5e-03 / 5.7e-03 / 5.6e-03 | distortion 1.4e-02
+  4L    4-QAM E    6.115 mV/m SINR  10.3 dB | SER 9.7e-04 / 1.0e-03 / 9.4e-04 / 1.0e-03 | distortion 1.7e-02
+  4L    4-QAM E    7.268 mV/m SINR  11.8 dB | SER 9.0e-05 / 9.8e-05 / 8.0e-05 / 1.3e-04 | distortion 2.0e-02
+  4L    4-QAM E    8.638 mV/m SINR  13.3 dB | SER 3.3e-06 / 4.2e-06 / 3.3e-06 / 3.3e-06 | distortion 2.4e-02
+  4L   16-QAM E    7.892 mV/m SINR  12.5 dB | SER 8.4e-02 / 8.7e-02 / 8.5e-02 / 8.8e-02 | distortion 2.5e-02
+  4L   16-QAM E    9.380 mV/m SINR  13.9 dB | SER 3.6e-02 / 3.9e-02 / 3.6e-02 / 4.0e-02 | distortion 2.9e-02
+  4L   16-QAM E   11.148 mV/m SINR  15.3 dB | SER 1.1e-02 / 1.4e-02 / 1.1e-02 / 1.5e-02 | distortion 3.5e-02
+  4L   16-QAM E   13.250 mV/m SINR  16.6 dB | SER 2.2e-03 / 3.9e-03 / 2.1e-03 / 4.0e-03 | distortion 4.2e-02
+  4L   16-QAM E   15.747 mV/m SINR  17.6 dB | SER 2.3e-04 / 1.0e-03 / 2.6e-04 / 1.2e-03 | distortion 5.3e-02
+  4L   16-QAM E   18.716 mV/m SINR  18.4 dB | SER 1.0e-05 / 3.2e-04 / 1.3e-05 / 5.5e-04 | distortion 6.4e-02
+  4L   16-QAM E   22.244 mV/m SINR  18.7 dB | SER 1.4e-07 / 1.9e-04 / 0.0e+00 / 3.9e-04 | distortion 7.8e-02
+  5L    4-QAM E   89.250 mV/m SINR   4.4 dB | SER 9.4e-02 / 9.4e-02 / 9.5e-02 / 1.2e-01 | distortion 7.2e-02
+  5L    4-QAM E  106.073 mV/m SINR   5.9 dB | SER 4.8e-02 / 4.8e-02 / 4.8e-02 / 7.1e-02 | distortion 9.9e-02
+  5L    4-QAM E  126.068 mV/m SINR   7.4 dB | SER 1.9e-02 / 1.9e-02 / 2.0e-02 / 4.0e-02 | distortion 1.4e-01
+  5L    4-QAM E  149.832 mV/m SINR   8.9 dB | SER 5.5e-03 / 5.5e-03 / 5.6e-03 / 2.2e-02 | distortion 1.8e-01
+  5L    4-QAM E  178.076 mV/m SINR  10.3 dB | SER 9.9e-04 / 1.0e-03 / 8.7e-04 / 1.3e-02 | distortion 2.4e-01
+  5L    4-QAM E  211.644 mV/m SINR  11.8 dB | SER 9.2e-05 / 9.5e-05 / 9.3e-05 / 9.4e-03 | distortion 3.1e-01
+  5L    4-QAM E  251.539 mV/m SINR  13.3 dB | SER 3.4e-06 / 3.7e-06 / 3.3e-06 / 9.6e-03 | distortion 3.9e-01
+  5L   16-QAM E  214.493 mV/m SINR  11.9 dB | SER 1.1e-01 / 1.1e-01 / 1.1e-01 / 4.9e-01 | distortion 3.5e-01
+  5L   16-QAM E  254.925 mV/m SINR  13.4 dB | SER 5.2e-02 / 5.3e-02 / 5.2e-02 / 5.8e-01 | distortion 4.3e-01
+  5L   16-QAM E  302.979 mV/m SINR  14.9 dB | SER 1.8e-02 / 2.0e-02 / 1.9e-02 / 6.8e-01 | distortion 5.3e-01
+  5L   16-QAM E  360.091 mV/m SINR  16.3 dB | SER 4.4e-03 / 5.3e-03 / 4.4e-03 / 7.4e-01 | distortion 6.2e-01
+  5L   16-QAM E  427.969 mV/m SINR  17.6 dB | SER 6.2e-04 / 1.0e-03 / 6.5e-04 / 7.9e-01 | distortion 7.1e-01
+  5L   16-QAM E  508.642 mV/m SINR  18.8 dB | SER 4.1e-05 / 1.4e-04 / 4.7e-05 / 8.0e-01 | distortion 7.8e-01
+  5L   16-QAM E  604.523 mV/m SINR  19.8 dB | SER 9.2e-07 / 1.9e-05 / 0.0e+00 / 8.2e-01 | distortion 8.6e-01
+  6La   4-QAM E   89.027 mV/m SINR   4.4 dB | SER 9.4e-02 / 9.4e-02 / 9.5e-02 / 1.2e-01 | distortion 7.1e-02
+  6La   4-QAM E  105.809 mV/m SINR   5.9 dB | SER 4.8e-02 / 4.8e-02 / 4.8e-02 / 7.1e-02 | distortion 9.8e-02
+  6La   4-QAM E  125.755 mV/m SINR   7.4 dB | SER 1.9e-02 / 1.9e-02 / 2.0e-02 / 4.0e-02 | distortion 1.3e-01
+  6La   4-QAM E  149.460 mV/m SINR   8.9 dB | SER 5.5e-03 / 5.5e-03 / 5.6e-03 / 2.2e-02 | distortion 1.8e-01
+  6La   4-QAM E  177.633 mV/m SINR  10.3 dB | SER 9.9e-04 / 1.0e-03 / 8.6e-04 / 1.3e-02 | distortion 2.4e-01
+  6La   4-QAM E  211.117 mV/m SINR  11.8 dB | SER 9.2e-05 / 9.5e-05 / 9.0e-05 / 9.2e-03 | distortion 3.1e-01
+  6La   4-QAM E  250.913 mV/m SINR  13.3 dB | SER 3.4e-06 / 3.7e-06 / 3.3e-06 / 9.4e-03 | distortion 3.9e-01
+  6La  16-QAM E  213.486 mV/m SINR  11.9 dB | SER 1.1e-01 / 1.1e-01 / 1.1e-01 / 4.9e-01 | distortion 3.5e-01
+  6La  16-QAM E  253.728 mV/m SINR  13.4 dB | SER 5.3e-02 / 5.4e-02 / 5.3e-02 / 5.7e-01 | distortion 4.3e-01
+  6La  16-QAM E  301.556 mV/m SINR  14.9 dB | SER 1.9e-02 / 2.0e-02 / 1.9e-02 / 6.8e-01 | distortion 5.2e-01
+  6La  16-QAM E  358.401 mV/m SINR  16.3 dB | SER 4.5e-03 / 5.4e-03 / 4.4e-03 / 7.4e-01 | distortion 6.1e-01
+  6La  16-QAM E  425.960 mV/m SINR  17.6 dB | SER 6.4e-04 / 1.0e-03 / 6.9e-04 / 7.9e-01 | distortion 7.0e-01
+  6La  16-QAM E  506.254 mV/m SINR  18.8 dB | SER 4.2e-05 / 1.4e-04 / 4.7e-05 / 8.0e-01 | distortion 7.8e-01
+  6La  16-QAM E  601.684 mV/m SINR  19.8 dB | SER 9.8e-07 / 1.7e-05 / 0.0e+00 / 8.2e-01 | distortion 8.5e-01
+  6Lb   4-QAM E   24.434 mV/m SINR   4.5 dB | SER 9.2e-02 / 9.2e-02 / 9.3e-02 / 9.3e-02 | distortion 1.1e-02
+  6Lb   4-QAM E   29.040 mV/m SINR   5.9 dB | SER 4.7e-02 / 4.7e-02 / 4.7e-02 / 4.8e-02 | distortion 1.2e-02
+  6Lb   4-QAM E   34.514 mV/m SINR   7.4 dB | SER 1.9e-02 / 1.9e-02 / 1.9e-02 / 1.9e-02 | distortion 1.5e-02
+  6Lb   4-QAM E   41.020 mV/m SINR   8.9 dB | SER 5.3e-03 / 5.4e-03 / 5.6e-03 / 5.5e-03 | distortion 1.8e-02
+  6Lb   4-QAM E   48.752 mV/m SINR  10.3 dB | SER 9.5e-04 / 1.0e-03 / 9.3e-04 / 1.0e-03 | distortion 2.1e-02
+  6Lb   4-QAM E   57.942 mV/m SINR  11.8 dB | SER 8.8e-05 / 1.0e-04 / 8.0e-05 / 1.4e-04 | distortion 2.4e-02
+  6Lb   4-QAM E   68.864 mV/m SINR  13.2 dB | SER 3.2e-06 / 4.6e-06 / 3.3e-06 / 3.3e-06 | distortion 3.1e-02
+  6Lb  16-QAM E   72.740 mV/m SINR  13.7 dB | SER 4.1e-02 / 4.6e-02 / 4.2e-02 / 4.8e-02 | distortion 3.7e-02
+  6Lb  16-QAM E   86.451 mV/m SINR  15.0 dB | SER 1.3e-02 / 1.8e-02 / 1.4e-02 / 1.9e-02 | distortion 4.3e-02
+  6Lb  16-QAM E  102.747 mV/m SINR  16.2 dB | SER 2.9e-03 / 6.1e-03 / 3.1e-03 / 6.7e-03 | distortion 5.2e-02
+  6Lb  16-QAM E  122.116 mV/m SINR  17.1 dB | SER 3.4e-04 / 2.1e-03 / 3.1e-04 / 2.4e-03 | distortion 6.4e-02
+  6Lb  16-QAM E  145.135 mV/m SINR  17.6 dB | SER 1.8e-05 / 1.0e-03 / 2.7e-05 / 1.8e-03 | distortion 8.0e-02
+  6Lb  16-QAM E  172.493 mV/m SINR  17.7 dB | SER 2.9e-07 / 9.2e-04 / 3.3e-06 / 2.8e-03 | distortion 9.8e-02
+  6Lb  16-QAM E  205.008 mV/m SINR  17.2 dB | SER 9.3e-10 / 1.7e-03 / 0.0e+00 / 6.0e-03 | distortion 1.2e-01
+  5Lc   4-QAM E    3.070 mV/m SINR   4.4 dB | SER 9.3e-02 / 9.3e-02 / 9.4e-02 / 9.4e-02 | distortion 8.3e-03
+  5Lc   4-QAM E    3.648 mV/m SINR   5.9 dB | SER 4.8e-02 / 4.8e-02 / 4.8e-02 / 4.9e-02 | distortion 9.9e-03
+  5Lc   4-QAM E    4.336 mV/m SINR   7.4 dB | SER 1.9e-02 / 1.9e-02 / 1.9e-02 / 2.0e-02 | distortion 1.2e-02
+  5Lc   4-QAM E    5.154 mV/m SINR   8.9 dB | SER 5.4e-03 / 5.5e-03 / 5.6e-03 / 5.6e-03 | distortion 1.4e-02
+  5Lc   4-QAM E    6.125 mV/m SINR  10.3 dB | SER 9.7e-04 / 1.0e-03 / 9.4e-04 / 1.0e-03 | distortion 1.7e-02
+  5Lc   4-QAM E    7.280 mV/m SINR  11.8 dB | SER 9.0e-05 / 9.8e-05 / 8.0e-05 / 1.3e-04 | distortion 1.9e-02
+  5Lc   4-QAM E    8.652 mV/m SINR  13.3 dB | SER 3.3e-06 / 4.2e-06 / 3.3e-06 / 3.3e-06 | distortion 2.4e-02
+  5Lc  16-QAM E    7.891 mV/m SINR  12.5 dB | SER 8.5e-02 / 8.7e-02 / 8.5e-02 / 8.9e-02 | distortion 2.5e-02
+  5Lc  16-QAM E    9.378 mV/m SINR  13.9 dB | SER 3.6e-02 / 3.9e-02 / 3.6e-02 / 4.0e-02 | distortion 2.9e-02
+  5Lc  16-QAM E   11.146 mV/m SINR  15.3 dB | SER 1.1e-02 / 1.4e-02 / 1.1e-02 / 1.5e-02 | distortion 3.4e-02
+  5Lc  16-QAM E   13.247 mV/m SINR  16.6 dB | SER 2.2e-03 / 3.9e-03 / 2.2e-03 / 4.1e-03 | distortion 4.2e-02
+  5Lc  16-QAM E   15.744 mV/m SINR  17.6 dB | SER 2.4e-04 / 1.0e-03 / 2.6e-04 / 1.2e-03 | distortion 5.2e-02
+  5Lc  16-QAM E   18.712 mV/m SINR  18.4 dB | SER 1.1e-05 / 3.1e-04 / 1.3e-05 / 5.3e-04 | distortion 6.4e-02
+  5Lc  16-QAM E   22.239 mV/m SINR  18.7 dB | SER 1.4e-07 / 1.8e-04 / 0.0e+00 / 3.6e-04 | distortion 7.7e-02
+  6Lc   4-QAM E    3.078 mV/m SINR   4.4 dB | SER 9.3e-02 / 9.3e-02 / 9.4e-02 / 9.4e-02 | distortion 8.2e-03
+  6Lc   4-QAM E    3.658 mV/m SINR   5.9 dB | SER 4.8e-02 / 4.8e-02 / 4.8e-02 / 4.9e-02 | distortion 9.7e-03
+  6Lc   4-QAM E    4.347 mV/m SINR   7.4 dB | SER 1.9e-02 / 1.9e-02 / 1.9e-02 / 2.0e-02 | distortion 1.2e-02
+  6Lc   4-QAM E    5.167 mV/m SINR   8.9 dB | SER 5.4e-03 / 5.5e-03 / 5.6e-03 / 5.6e-03 | distortion 1.4e-02
+  6Lc   4-QAM E    6.141 mV/m SINR  10.3 dB | SER 9.7e-04 / 1.0e-03 / 9.4e-04 / 1.0e-03 | distortion 1.6e-02
+  6Lc   4-QAM E    7.298 mV/m SINR  11.8 dB | SER 9.0e-05 / 9.8e-05 / 8.0e-05 / 1.2e-04 | distortion 1.9e-02
+  6Lc   4-QAM E    8.674 mV/m SINR  13.3 dB | SER 3.3e-06 / 4.1e-06 / 3.3e-06 / 3.3e-06 | distortion 2.4e-02
+  6Lc  16-QAM E    7.870 mV/m SINR  12.4 dB | SER 8.7e-02 / 8.9e-02 / 8.7e-02 / 9.1e-02 | distortion 2.4e-02
+  6Lc  16-QAM E    9.353 mV/m SINR  13.9 dB | SER 3.7e-02 / 4.0e-02 / 3.8e-02 / 4.1e-02 | distortion 2.8e-02
+  6Lc  16-QAM E   11.116 mV/m SINR  15.3 dB | SER 1.2e-02 / 1.4e-02 / 1.2e-02 / 1.5e-02 | distortion 3.4e-02
+  6Lc  16-QAM E   13.211 mV/m SINR  16.5 dB | SER 2.3e-03 / 4.0e-03 / 2.4e-03 / 4.2e-03 | distortion 4.1e-02
+  6Lc  16-QAM E   15.702 mV/m SINR  17.6 dB | SER 2.6e-04 / 1.0e-03 / 2.7e-04 / 1.2e-03 | distortion 5.1e-02
+  6Lc  16-QAM E   18.662 mV/m SINR  18.4 dB | SER 1.2e-05 / 3.0e-04 / 1.3e-05 / 5.1e-04 | distortion 6.3e-02
+  6Lc  16-QAM E   22.179 mV/m SINR  18.8 dB | SER 1.7e-07 / 1.6e-04 / 0.0e+00 / 3.1e-04 | distortion 7.6e-02
+
+real	10m36.353s
+user	0m0.015s
+sys	0m0.046s

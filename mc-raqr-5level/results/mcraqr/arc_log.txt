@@ -1,0 +1,33 @@
+
+== ARC 3.10.2: atomic parameters of the paper vs Alkali Rydberg Calculator, and re-run ==
+[MATCH] f34 (47D5/2-48P3/2) | paper: 6.945 GHz | sim: 6.94517 GHz
+[MATCH] mu34 | paper: 1863.5 e a0 | sim: 1863.5269 e a0 = sigma, stretched m 5/2 -> 3/2 (pi: 1443.5)
+[APPROXIMATE] f45 (48P3/2-48S1/2) | paper: 37.4 GHz | sim: 37.3665 GHz | rounded
+[MATCH] mu45 | paper: 1275.23 e a0 | sim: 1275.2504 e a0 = sigma, stretched m 3/2 -> 1/2 | => the paper uses the stretched chain 6S m1/2 -> 6P m3/2 -> 47D m5/2 -> 48P m3/2 -> 48S m1/2
+[INFO] mu12 (not given) | paper: - | sim: 3.1669 e a0 for the same chain (repo 4.5022 = reduced element, Harnessing 2.5 = pi) | kp L |C| = 886 (repo mu12: 1791)
+[MATCH] gamma2/2pi | paper: 5.2 MHz | sim: 5.2227 MHz
+[INFO] decay of 47D5/2, 48P3/2, 48S1/2 at 290 K (/2pi) | paper: omitted (eq. 9) | sim: 3974 Hz, 1742 Hz, 2997 Hz | used below as the physical variant (OPEN_ISSUES M4)
+[MISMATCH] Omega_p from 3.8 uW, Omega_c from 17 mW (1/e^2 diameter 1.7 mm, Gaussian peak, stretched chain) | paper: 10 / 5.04 MHz | sim: 2.04 / 1.04 MHz (factors 4.91 and 4.86) | both short by the SAME factor ~4.9
+[APPROXIMATE] 1/e^2 radius that reproduces the printed Rabi frequencies | paper: 1.7 mm diameter (w = 0.85 mm) | sim: probe w = 0.173 mm, coupling w = 0.175 mm | both ~0.17 mm: consistent with '1.7 mm' being 0.17 mm (radius); printed Omega_p, Omega_c are self-consistent
+[INFO] dipole transitions of 47D5/2 / 48P3/2 / 48S1/2 within 2.4-4.4 GHz | paper: f_c = 3.4 GHz | sim: none | none of them is the MFC/signal transition |4>-|5>; f_c = 3.4 GHz stays inconsistent (M2)
+[INFO] nearest neglected transition, AUX field 6.945 GHz, ideal sigma+ | paper: not discussed | sim: 47D5/2->45F7/2 detuned 24.848 GHz, dipole 1607 e a0; light shift at Omega/2pi = 12 MHz: 1.1 kHz | negligible vs gamma2
+[INFO] nearest neglected transition, AUX field 6.945 GHz, sigma- admixture (power fraction p) | paper: not discussed | sim: 48P3/2->47D3/2 detuned 0.681 GHz, dipole 482 e a0; light shift at Omega/2pi = 12 MHz: 3.5 kHz x p | relevant only for impure polarisation / incomplete optical pumping
+[INFO] nearest neglected transition, MFC/signal field 37.367 GHz, ideal sigma+ | paper: not discussed | sim: 48S1/2->47P3/2 detuned 2.841 GHz, dipole 688 e a0; light shift at Omega/2pi = 40 MHz: 40.9 kHz | negligible vs gamma2
+[INFO] nearest neglected transition, MFC/signal field 37.367 GHz, sigma- admixture (power fraction p) | paper: not discussed | sim: 48P3/2->49S1/2 detuned 0.202 GHz, dipole 1246 e a0; light shift at Omega/2pi = 40 MHz: 1892.1 kHz x p | relevant only for impure polarisation / incomplete optical pumping
+[INFO] closed form (10) (corrected) vs master equation WITH ARC Rydberg decay | paper: exact (no decay) | sim: median 5.2e-02, 90th pct 7.6e-01, max 1.0e+00 | how much the decay-free formula of the paper moves once the real lifetimes are included
+   bandwidth (opt LO phase unless noted)        first -3 dB      flat +-3 dB    [eq.(9)  ->  ARC decay]
+   4-level LO 1 MHz                             0.565 ->   0.565 MHz    0.589 ->   0.589 MHz
+   4-level LO 3 MHz                             0.680 ->   0.683 MHz    0.697 ->   0.697 MHz
+   5-level large                               17.877 ->  17.887 MHz    3.537 ->   3.537 MHz
+   5-level large, paper phase, ARC mu12         0.598 ->   0.546 MHz    0.623 ->   0.557 MHz
+   5-level small                                0.008 ->   0.010 MHz    0.008 ->   0.010 MHz
+   5-level small, paper phase, ARC mu12         0.009 ->   0.011 MHz    0.009 ->   0.012 MHz
+[APPROXIMATE] conventional (4-level) 3-dB bandwidth with ARC decay | paper: ~700 kHz | sim: 683 kHz (LO 3 MHz), 565 kHz (LO 1 MHz) | eq.(9) model: 680 / 565 kHz
+[APPROXIMATE] 5-level bandwidth over the same 100 operating points, ARC decay | paper: MC-RAQR 9.2 / 14.7 MHz | sim: first -3 dB: median 8.29, max 18.8 MHz; flat +-3 dB: median 2.14, max 10.3 MHz | eq.(9) model: 8.3 / 17.9 and 2.1 / 10.3 MHz
+[INFO] decay channel of the Rydberg states (ground vs cascade), large baseline | paper: - | sim: max |H_ground - H_cascade|/|H_ground(0)| = 1.2e-01; first -3 dB 17.89 vs 17.94 MHz | amplitude depends on the channel through the static absorption exp(-kpL Im chi0/2); shape hardly
+[UNVERIFIABLE] Fig.7 kappa vs Oa, ARC decay (large baseline) | paper: peak ~6-7 MHz | sim: argmax 3.96 MHz (eq.(9): 3.96); kappa_ARC/kappa_eq9 at argmax 0.25 | baseline class D; d rho21/d Omega is unchanged, the factor comes from the static absorption
+[UNVERIFIABLE] Fig.7 kappa vs Oy, ARC decay (large baseline) | paper: flat, drop above ~15 MHz | sim: argmax 13.99 MHz (eq.(9): 13.99); kappa_ARC/kappa_eq9 at argmax 0.25 | baseline class D; d rho21/d Omega is unchanged, the factor comes from the static absorption
+[UNVERIFIABLE] Fig.7 kappa vs Da, ARC decay (large baseline) | paper: peak ~20-25 MHz | sim: argmax 1.23 MHz (eq.(9): 1.23); kappa_ARC/kappa_eq9 at argmax 0.17 | baseline class D; d rho21/d Omega is unchanged, the factor comes from the static absorption
+[INFO] why kappa drops with the ARC decay | paper: - | sim: Im rho21 -2.88e-03 -> -4.41e-03; exp(-kpL|C| dIm rho21/2) = 0.26 | L = 10 cm makes the output exponentially sensitive to kHz-scale physics (OPEN_ISSUES M5)
+   Rydberg fraction rho33+rho44+rho55 at the large baseline [eq.(9), no Rydberg decay]: 0.792
+   Rydberg fraction rho33+rho44+rho55 at the large baseline [ARC decay]: 0.788

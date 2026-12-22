@@ -1,0 +1,20 @@
+
+== ARC 3.10.2: atomic parameters of the paper vs Alkali Rydberg Calculator ==
+  [MATCH] mu_RF 47D5/2-48P3/2: paper = 1443.459 e a0 | sim = 1443.4817 e a0 = pi (m 1/2->1/2); full set 589.3, 1020.7, 1178.6, 1443.5, 1863.5 | the paper uses the pi-polarised sublevel dipole
+  [MATCH] mu12 6S1/2-6P3/2 ('p12 = (2.5 e a0)^2'): paper = 2.5 e a0 | sim = 2.5857 e a0 (pi, same chain as mu_RF); sigma stretched 3.1669; repo 4.5022 ~ reduced element 4.4786 (Steck conv.) | confirms reading p12 = mu12^2 (OPEN_ISSUES H2); the repo value is not a sublevel dipole
+  [APPROXIMATE] f_RF: paper = 6.9 GHz | sim = 6.94517 GHz | rounded in the paper; BBR NEF changes by 0.7 %
+  [MATCH] gamma2/2pi (6P3/2): paper = 5.2 MHz | sim = 5.2227 MHz
+  [MATCH] gamma3/2pi, gamma4/2pi at 290 K: paper = 3.9 / 1.7 kHz | sim = 3974 / 1742 Hz (0 K: 2733 / 574) | paper values include black-body redistribution
+  [MATCH] lambda_p, lambda_c: paper = 852 / 510 nm | sim = 852.35 / 509.71 nm
+  [APPROXIMATE] Omega_p from P_in = 20.7 uW, 1/e^2 diameter 0.76 mm (Gaussian peak): paper = 8 MHz | sim = 8.68 MHz (ARC pi dipole) / 8.23 MHz (paper e, a0, 2.5 e a0); flat top 6.13 MHz | consistent within 6-8 %: the printed powers, beam size and pi chain belong together
+  [UNVERIFIABLE] Omega_c = 1 MHz: paper = coupling power not given | sim = needs 5.3 mW in the same 0.76 mm beam (pi, 0.0187 e a0) | plausible laboratory value
+  [INFO] C6 of 47D5/2 (ARC, perturbative): paper = not printed | sim = m=0.5: -1.211 GHz um^6, m=2.5: +0.339 GHz um^6 | near a Foerster minimum (cf. Rb 60S ~ -139 GHz um^6)
+  [MISMATCH] blockade radius r_b(47D5/2), Gamma_EIT = 100 kHz: paper = ~13 um | sim = m=0.5: 4.79 um, m=2.5: 3.87 um (Gamma without 2pi: 6.51 um) | 13 um would need |C6| ~ 5e2 GHz um^6; OPEN_ISSUES H9
+   variant                         alpha   Gamma/sqrt3  argmax|dP/dO|  P(0.2)/P(8)  Gamma_FWHM  eta_R(LO,opt)
+   paper (main results)            17.84    4.229 MHz    1.322 MHz    6.58e+03    5.60 MHz  7.239e-01
+   ARC atomic data                 19.86    4.226 MHz    1.247 MHz    1.77e+04    5.60 MHz  7.236e-01
+   ARC + Omega_p from 20.7 uW      17.35    4.639 MHz    1.496 MHz    2.03e+03    6.20 MHz  7.224e-01
+  [MISMATCH] Omega_LO,opt numeric (QuTiP Fig.6a: 4.67 MHz) with ARC data: paper = 4.67 MHz | sim = 1.25 MHz (paper data 1.32) | ARC does not resolve H3: alpha stays ~10x above the ~1.7 implied by Fig.6(a)
+  [MISMATCH] alpha implied by Fig.6(a): paper = ~1.7 | sim = 19.9 (ARC) vs 17.8 (paper data)
+  [MISMATCH] LO-dressed fixed-kappa SNR - conventional at 1 m: paper = slightly above (Fig.8) | sim = paper (main results): -55.1 dB; ARC atomic data: -58.6 dB; ARC + Omega_p from 20.7 uW: -55.5 dB | atomic data are not the cause of the ~55 dB gap (H6)
+  [MISMATCH] N_b = eta_R N0 (4 pi r_b^3/3) with eta_R from the master equation: paper = 0.02 << 1 | sim = eta_R = 0.72 (rho33+rho44 at Omega_LO,opt); N_b = 16.3, 8.6 | printed eta_R <~ 3e-4 contradicts the model's own steady state (kHz Rydberg decay, no transit loss): the independent-atom assumption is not self-consistent; OPEN_ISSUES H9

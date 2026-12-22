@@ -1,0 +1,128 @@
+
+== Random screening WITH Doppler (fast grid, 455 classes), variant transit ==
+   2750 points in 552 s -> results/ladder6/dscreen_transit.npz
+
+== Batched Doppler evaluator vs model.kE_f_doppler (direct, per class) ==
+   4L  : max |dk|/max k = 2.2e-13, capacity rel. diff 1.6e-15, transmission 0.6772/0.6772; time direct  55.9 s, batched  0.44 s
+   5L  : max |dk|/max k = 4.6e-13, capacity rel. diff 3.1e-15, transmission 0.6874/0.6874; time direct  78.5 s, batched  1.00 s
+   6La : max |dk|/max k = 3.1e-13, capacity rel. diff 8.9e-16, transmission 0.6874/0.6874; time direct 116.0 s, batched  2.20 s
+   6Lb : max |dk|/max k = 5.3e-13, capacity rel. diff 1.4e-15, transmission 0.6783/0.6783; time direct  81.2 s, batched  1.45 s
+   5Lc : max |dk|/max k = 1.9e-13, capacity rel. diff 2.8e-15, transmission 0.6788/0.6788; time direct  75.5 s, batched  0.84 s
+   6Lc : max |dk|/max k = 2.0e-13, capacity rel. diff 2.2e-15, transmission 0.6788/0.6788; time direct 119.6 s, batched  1.51 s
+[MATCH] batched Doppler evaluator == model.kE_f_doppler at the 6 Doppler-free optima (B = 5 MHz) | expected: same | sim: max rel diff 5.3e-13
+
+== Capacity optimisation WITH Doppler (variant transit, E = 1 mV/m, NJ = 6) ==
+   round 0: 108 Nelder-Mead runs, 3454 s elapsed
+   round 1: 45 Nelder-Mead runs, 4952 s elapsed
+   round 2: 45 Nelder-Mead runs, 6728 s elapsed
+   -> results/ladder6/doptimum_transit.npy
+
+== capacity C (E = 1 mV/m), Mbit/s: Doppler-free optimum | same point with Doppler | re-optimised with Doppler ==
+  B = 1 MHz
+    4L       3.519 |     2.016 |     2.489  (re-optimisation x  1.23) | controls (MHz) O_LO34=9.96 D_LO34=9.92
+    5L       2.076 |     0.427 |     1.394  (re-optimisation x  3.26) | controls (MHz) O_aux34=13.1 D_aux34=-2.27 O_LO45=0.426 D_LO45=-5.27
+    6La      2.234 |     0.470 |     1.683  (re-optimisation x  3.58) | controls (MHz) O_aux34=13.5 D_aux34=-1.98 O_LO45=0.715 D_LO45=-5.62 O_dress56=1.12 D_dress56=0.042
+    6Lb      2.525 |     0.438 |     0.954  (re-optimisation x  2.18) | controls (MHz) O_aux34=32 D_aux34=21.9 O_aux45=3.79 D_aux45=-30 O_LO56=0.422 D_LO56=0.0977
+    5Lc      3.537 |     2.088 |     2.520  (re-optimisation x  1.21) | controls (MHz) O_LO34=9.92 D_LO34=9.38 O_dress45=1.43 D_dress45=1.35
+    6Lc      3.538 |     2.090 |     2.599  (re-optimisation x  1.24) | controls (MHz) O_LO34=0.792 D_LO34=-1.11 O_dress45=1.76 D_dress45=0.143 O_dress56=1.31 D_dress56=0.126
+    Doppler-free optima      : 5L/4L = 0.59 | 6La/5L = 1.076, 6Lb/5L = 1.22 | 5Lc/4L = 1.005, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+    Doppler, old points      : 5L/4L = 0.21 | 6La/5L = 1.101, 6Lb/5L = 1.03 | 5Lc/4L = 1.036, 6Lc/5Lc = 1.001 | best 6-level / best other = 1.001
+    Doppler, re-optimised    : 5L/4L = 0.56 | 6La/5L = 1.207, 6Lb/5L = 0.68 | 5Lc/4L = 1.012, 6Lc/5Lc = 1.032 | best 6-level / best other = 1.032
+  B = 5 MHz
+    4L      12.617 |     4.787 |     6.141  (re-optimisation x  1.28) | controls (MHz) O_LO34=3.7 D_LO34=3.22
+    5L       5.170 |     0.577 |     1.911  (re-optimisation x  3.31) | controls (MHz) O_aux34=5.34 D_aux34=19.6 O_LO45=40 D_LO45=0.522
+    6La      5.170 |     0.577 |     1.911  (re-optimisation x  3.31) | controls (MHz) O_aux34=5.34 D_aux34=19.6 O_LO45=40 D_LO45=0.522 O_dress56=0.0001 D_dress56=0
+    6Lb      3.172 |     0.305 |     1.198  (re-optimisation x  3.93) | controls (MHz) O_aux34=15.5 D_aux34=-30 O_aux45=22.8 D_aux45=9.25 O_LO56=40 D_LO56=-1.38
+    5Lc     13.310 |     4.752 |     6.191  (re-optimisation x  1.30) | controls (MHz) O_LO34=3.58 D_LO34=3.2 O_dress45=0.178 D_dress45=0.474
+    6Lc     13.310 |     4.752 |     6.195  (re-optimisation x  1.30) | controls (MHz) O_LO34=3.56 D_LO34=3.2 O_dress45=0.192 D_dress45=0.448 O_dress56=0.159 D_dress56=0.000261
+    Doppler-free optima      : 5L/4L = 0.41 | 6La/5L = 1.000, 6Lb/5L = 0.61 | 5Lc/4L = 1.055, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+    Doppler, old points      : 5L/4L = 0.12 | 6La/5L = 1.000, 6Lb/5L = 0.53 | 5Lc/4L = 0.993, 6Lc/5Lc = 1.000 | best 6-level / best other = 0.993
+    Doppler, re-optimised    : 5L/4L = 0.31 | 6La/5L = 1.000, 6Lb/5L = 0.63 | 5Lc/4L = 1.008, 6Lc/5Lc = 1.001 | best 6-level / best other = 1.001
+  B = 20 MHz
+    4L       9.973 |     1.342 |     3.017  (re-optimisation x  2.25) | controls (MHz) O_LO34=6.67 D_LO34=6.37
+    5L       3.573 |     0.237 |     0.735  (re-optimisation x  3.10) | controls (MHz) O_aux34=18.8 D_aux34=2.6e-05 O_LO45=15.9 D_LO45=-0.000228
+    6La      3.573 |     0.237 |     0.735  (re-optimisation x  3.10) | controls (MHz) O_aux34=18.8 D_aux34=0.0176 O_LO45=16 D_LO45=0.00517 O_dress56=0.0452 D_dress56=12.3
+    6Lb      1.317 |     0.067 |     0.390  (re-optimisation x  5.82) | controls (MHz) O_aux34=19.5 D_aux34=2.23 O_aux45=26.5 D_aux45=16.4 O_LO56=40 D_LO56=-2.49
+    5Lc     10.517 |     0.790 |     3.017  (re-optimisation x  3.82) | controls (MHz) O_LO34=6.67 D_LO34=6.37 O_dress45=0.0001 D_dress45=0
+    6Lc     10.517 |     0.790 |     3.017  (re-optimisation x  3.82) | controls (MHz) O_LO34=6.67 D_LO34=6.37 O_dress45=0.0001 D_dress45=0 O_dress56=0.1 D_dress56=0
+    Doppler-free optima      : 5L/4L = 0.36 | 6La/5L = 1.000, 6Lb/5L = 0.37 | 5Lc/4L = 1.054, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+    Doppler, old points      : 5L/4L = 0.18 | 6La/5L = 1.000, 6Lb/5L = 0.28 | 5Lc/4L = 0.588, 6Lc/5Lc = 1.000 | best 6-level / best other = 0.588
+    Doppler, re-optimised    : 5L/4L = 0.24 | 6La/5L = 1.000, 6Lb/5L = 0.53 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   -> results/ladder6/dopt_capacity.png
+   (dser_optimum.npy missing: run `ser` first)
+
+== Nesting check WITH Doppler, metric cap, B = 1 MHz (24 extra starts per parent) ==
+   5L: saved 1.3942; best of 24 extra starts 1.3942 (15 within 1 %); child 6La saved 1.6828
+   5Lc: saved 2.5196; best of 24 extra starts 2.5196 (2 within 1 %); child 6Lc saved 2.5993
+
+== E_req (16-QAM, SER 1e-3) optimisation WITH Doppler (variant transit, NJ = 6) ==
+   round 0: 108 Nelder-Mead runs, 2370 s elapsed
+   round 1: 45 Nelder-Mead runs, 3359 s elapsed
+   round 2: 45 Nelder-Mead runs, 4364 s elapsed
+   -> results/ladder6/dser_optimum.npy
+
+== capacity C (E = 1 mV/m), Mbit/s: Doppler-free optimum | same point with Doppler | re-optimised with Doppler ==
+  B = 1 MHz
+    4L       3.519 |     2.016 |     2.489  (re-optimisation x  1.23) | controls (MHz) O_LO34=9.96 D_LO34=9.92
+    5L       2.076 |     0.427 |     1.394  (re-optimisation x  3.26) | controls (MHz) O_aux34=13.1 D_aux34=-2.27 O_LO45=0.426 D_LO45=-5.27
+    6La      2.234 |     0.470 |     1.683  (re-optimisation x  3.58) | controls (MHz) O_aux34=13.5 D_aux34=-1.98 O_LO45=0.715 D_LO45=-5.62 O_dress56=1.12 D_dress56=0.042
+    6Lb      2.525 |     0.438 |     0.954  (re-optimisation x  2.18) | controls (MHz) O_aux34=32 D_aux34=21.9 O_aux45=3.79 D_aux45=-30 O_LO56=0.422 D_LO56=0.0977
+    5Lc      3.537 |     2.088 |     2.520  (re-optimisation x  1.21) | controls (MHz) O_LO34=9.92 D_LO34=9.38 O_dress45=1.43 D_dress45=1.35
+    6Lc      3.538 |     2.090 |     2.599  (re-optimisation x  1.24) | controls (MHz) O_LO34=0.792 D_LO34=-1.11 O_dress45=1.76 D_dress45=0.143 O_dress56=1.31 D_dress56=0.126
+    Doppler-free optima      : 5L/4L = 0.59 | 6La/5L = 1.076, 6Lb/5L = 1.22 | 5Lc/4L = 1.005, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+    Doppler, old points      : 5L/4L = 0.21 | 6La/5L = 1.101, 6Lb/5L = 1.03 | 5Lc/4L = 1.036, 6Lc/5Lc = 1.001 | best 6-level / best other = 1.001
+    Doppler, re-optimised    : 5L/4L = 0.56 | 6La/5L = 1.207, 6Lb/5L = 0.68 | 5Lc/4L = 1.012, 6Lc/5Lc = 1.032 | best 6-level / best other = 1.032
+  B = 5 MHz
+    4L      12.617 |     4.787 |     6.141  (re-optimisation x  1.28) | controls (MHz) O_LO34=3.7 D_LO34=3.22
+    5L       5.170 |     0.577 |     1.911  (re-optimisation x  3.31) | controls (MHz) O_aux34=5.34 D_aux34=19.6 O_LO45=40 D_LO45=0.522
+    6La      5.170 |     0.577 |     1.911  (re-optimisation x  3.31) | controls (MHz) O_aux34=5.34 D_aux34=19.6 O_LO45=40 D_LO45=0.522 O_dress56=0.0001 D_dress56=0
+    6Lb      3.172 |     0.305 |     1.198  (re-optimisation x  3.93) | controls (MHz) O_aux34=15.5 D_aux34=-30 O_aux45=22.8 D_aux45=9.25 O_LO56=40 D_LO56=-1.38
+    5Lc     13.310 |     4.752 |     6.191  (re-optimisation x  1.30) | controls (MHz) O_LO34=3.58 D_LO34=3.2 O_dress45=0.178 D_dress45=0.474
+    6Lc     13.310 |     4.752 |     6.195  (re-optimisation x  1.30) | controls (MHz) O_LO34=3.56 D_LO34=3.2 O_dress45=0.192 D_dress45=0.448 O_dress56=0.159 D_dress56=0.000261
+    Doppler-free optima      : 5L/4L = 0.41 | 6La/5L = 1.000, 6Lb/5L = 0.61 | 5Lc/4L = 1.055, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+    Doppler, old points      : 5L/4L = 0.12 | 6La/5L = 1.000, 6Lb/5L = 0.53 | 5Lc/4L = 0.993, 6Lc/5Lc = 1.000 | best 6-level / best other = 0.993
+    Doppler, re-optimised    : 5L/4L = 0.31 | 6La/5L = 1.000, 6Lb/5L = 0.63 | 5Lc/4L = 1.008, 6Lc/5Lc = 1.001 | best 6-level / best other = 1.001
+  B = 20 MHz
+    4L       9.973 |     1.342 |     3.017  (re-optimisation x  2.25) | controls (MHz) O_LO34=6.67 D_LO34=6.37
+    5L       3.573 |     0.237 |     0.735  (re-optimisation x  3.10) | controls (MHz) O_aux34=18.8 D_aux34=2.6e-05 O_LO45=15.9 D_LO45=-0.000228
+    6La      3.573 |     0.237 |     0.735  (re-optimisation x  3.10) | controls (MHz) O_aux34=18.8 D_aux34=0.0176 O_LO45=16 D_LO45=0.00517 O_dress56=0.0452 D_dress56=12.3
+    6Lb      1.317 |     0.067 |     0.390  (re-optimisation x  5.82) | controls (MHz) O_aux34=19.5 D_aux34=2.23 O_aux45=26.5 D_aux45=16.4 O_LO56=40 D_LO56=-2.49
+    5Lc     10.517 |     0.790 |     3.017  (re-optimisation x  3.82) | controls (MHz) O_LO34=6.67 D_LO34=6.37 O_dress45=0.0001 D_dress45=0
+    6Lc     10.517 |     0.790 |     3.017  (re-optimisation x  3.82) | controls (MHz) O_LO34=6.67 D_LO34=6.37 O_dress45=0.0001 D_dress45=0 O_dress56=0.1 D_dress56=0
+    Doppler-free optima      : 5L/4L = 0.36 | 6La/5L = 1.000, 6Lb/5L = 0.37 | 5Lc/4L = 1.054, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+    Doppler, old points      : 5L/4L = 0.18 | 6La/5L = 1.000, 6Lb/5L = 0.28 | 5Lc/4L = 0.588, 6Lc/5Lc = 1.000 | best 6-level / best other = 0.588
+    Doppler, re-optimised    : 5L/4L = 0.24 | 6La/5L = 1.000, 6Lb/5L = 0.53 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   -> results/ladder6/dopt_capacity.png
+
+== E_req for 16-QAM SER 1e-3 (lower = better), dB(mV/m): Doppler-free optimum | same point with Doppler | re-optimised with Doppler ==
+  B = 1 MHz
+    4L       7.836 |    12.743 |    11.030  (re-optimisation  -1.71 dB) | controls (MHz) O_LO34=10 D_LO34=10.1
+    5L      14.239 |    20.225 |    16.849  (re-optimisation  -3.38 dB) | controls (MHz) O_aux34=13.3 D_aux34=-1.8 O_LO45=0.635 D_LO45=-5.31
+    6La     12.204 |    18.597 |    15.776  (re-optimisation  -2.82 dB) | controls (MHz) O_aux34=13.4 D_aux34=-1.71 O_LO45=0.673 D_LO45=-5.5 O_dress56=0.381 D_dress56=0.029
+    6Lb     11.059 |    22.065 |    18.062  (re-optimisation  -4.00 dB) | controls (MHz) O_aux34=40 D_aux34=2.07 O_aux45=40 D_aux45=13 O_LO56=35.3 D_LO56=-5.26
+    5Lc      7.708 |    12.310 |    10.905  (re-optimisation  -1.41 dB) | controls (MHz) O_LO34=10 D_LO34=-9.56 O_dress45=1.35 D_dress45=-1.36
+    6Lc      7.686 |    12.157 |    10.891  (re-optimisation  -1.27 dB) | controls (MHz) O_LO34=10 D_LO34=-9.53 O_dress45=1.45 D_dress45=-1.4 O_dress56=0.353 D_dress56=-0.26
+    Doppler-free optima      : 5L-4L +6.40 dB | 6La-5L -2.03, 6Lb-5L -3.18 | 5Lc-4L -0.13, 6Lc-5Lc -0.02 | best 6-level - best other -0.02 dB
+    Doppler, old points      : 5L-4L +7.48 dB | 6La-5L -1.63, 6Lb-5L +1.84 | 5Lc-4L -0.43, 6Lc-5Lc -0.15 | best 6-level - best other -0.15 dB
+    Doppler, re-optimised    : 5L-4L +5.82 dB | 6La-5L -1.07, 6Lb-5L +1.21 | 5Lc-4L -0.13, 6Lc-5Lc -0.01 | best 6-level - best other -0.01 dB
+  B = 5 MHz
+    4L      13.630 |    19.928 |    17.285  (re-optimisation  -2.64 dB) | controls (MHz) O_LO34=7.74 D_LO34=7.29
+    5L      25.963 |    45.195 |    23.770  (re-optimisation -21.42 dB) | controls (MHz) O_aux34=5.51 D_aux34=-12.9 O_LO45=26.3 D_LO45=-0.291
+    6La     25.963 |    45.195 |    23.770  (re-optimisation -21.42 dB) | controls (MHz) O_aux34=5.51 D_aux34=-12.9 O_LO45=26.3 D_LO45=-0.291 O_dress56=0.0001 D_dress56=0
+    6Lb     25.845 |    40.241 |    25.918  (re-optimisation -14.32 dB) | controls (MHz) O_aux34=15.5 D_aux34=24 O_aux45=20.5 D_aux45=-30 O_LO56=15.8 D_LO56=3.6
+    5Lc     12.507 |    19.003 |    17.276  (re-optimisation  -1.73 dB) | controls (MHz) O_LO34=7.61 D_LO34=-7.09 O_dress45=0.238 D_dress45=-1.68
+    6Lc     12.101 |    18.818 |    17.276  (re-optimisation  -1.54 dB) | controls (MHz) O_LO34=7.6 D_LO34=-7.07 O_dress45=0.251 D_dress45=-1.68 O_dress56=0.119 D_dress56=0.00268
+    Doppler-free optima      : 5L-4L +12.33 dB | 6La-5L +0.00, 6Lb-5L -0.12 | 5Lc-4L -1.12, 6Lc-5Lc -0.41 | best 6-level - best other -0.41 dB
+    Doppler, old points      : 5L-4L +25.27 dB | 6La-5L -0.00, 6Lb-5L -4.95 | 5Lc-4L -0.93, 6Lc-5Lc -0.18 | best 6-level - best other -0.18 dB
+    Doppler, re-optimised    : 5L-4L +6.49 dB | 6La-5L +0.00, 6Lb-5L +2.15 | 5Lc-4L -0.01, 6Lc-5Lc -0.00 | best 6-level - best other -0.00 dB
+  B = 20 MHz
+    4L      32.281 |    38.841 |    33.413  (re-optimisation  -5.43 dB) | controls (MHz) O_LO34=12.8 D_LO34=-14.5
+    5L      43.011 |    49.645 |    41.191  (re-optimisation  -8.45 dB) | controls (MHz) O_aux34=18.3 D_aux34=-8.46 O_LO45=24 D_LO45=3.31
+    6La     43.011 |    49.645 |    41.187  (re-optimisation  -8.46 dB) | controls (MHz) O_aux34=18.3 D_aux34=-8.46 O_LO45=24 D_LO45=3.31 O_dress56=0.261 D_dress56=16
+    6Lb     42.205 |    44.104 |    40.353  (re-optimisation  -3.75 dB) | controls (MHz) O_aux34=26.9 D_aux34=3.91 O_aux45=38.2 D_aux45=13.6 O_LO56=40 D_LO56=-5.6
+    5Lc     32.098 |    38.911 |    33.413  (re-optimisation  -5.50 dB) | controls (MHz) O_LO34=12.8 D_LO34=-14.5 O_dress45=0.0001 D_dress45=0
+    6Lc     31.962 |    38.994 |    33.413  (re-optimisation  -5.58 dB) | controls (MHz) O_LO34=12.8 D_LO34=-14.5 O_dress45=0.0037 D_dress45=6.2 O_dress56=0.0001 D_dress56=0
+    Doppler-free optima      : 5L-4L +10.73 dB | 6La-5L +0.00, 6Lb-5L -0.81 | 5Lc-4L -0.18, 6Lc-5Lc -0.14 | best 6-level - best other -0.14 dB
+    Doppler, old points      : 5L-4L +10.80 dB | 6La-5L -0.00, 6Lb-5L -5.54 | 5Lc-4L +0.07, 6Lc-5Lc +0.08 | best 6-level - best other +0.15 dB
+    Doppler, re-optimised    : 5L-4L +7.78 dB | 6La-5L -0.00, 6Lb-5L -0.84 | 5Lc-4L +0.00, 6Lc-5Lc +0.00 | best 6-level - best other +0.00 dB
+   -> results/ladder6/dopt_ser.png

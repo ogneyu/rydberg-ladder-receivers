@@ -1,0 +1,18 @@
+
+== Fit track: class-D parameters fitted to the paper, then tested out of sample ==
+[INFO] F1 beam 1/e^2 diameter fitted to Omega_p, Omega_c (2 targets, 1 parameter) | paper: 1.7 mm printed | sim: 0.348 mm -> Omega_p 9.95 (10), Omega_c 5.07 (5.04) MHz | residual 0.5 % / 0.5 %; a factor 4.9 smaller than printed: plausible beam size, but not a simple typo
+   F2 cost at Delta_c = Delta_x = 0: 2.33
+   F2 grid (2.5 MHz step, |Delta| <= 30 MHz), 5 best (cost, Dc, Dx MHz): (0.47, 20, 25); (0.48, 20, 22.5); (0.96, 15, 17.5); (1.02, 17.5, 22.5); (1.03, 20, 30)
+   F2 fitted Delta_c/2pi = 19.56 MHz, Delta_x/2pi = 22.89 MHz, cost 0.116 (was 2.33)
+[MATCH] F2 Fig.7 kappa vs Oa (large) | paper: 6.5 MHz | sim: 6.20 MHz (before fit 3.25) | fitted feature
+[MISMATCH] F2 Fig.7 kappa vs Oy (large) | paper: 15 MHz | sim: 10.23 MHz (before fit 13.53) | fitted feature
+[MATCH] F2 Fig.7 kappa vs Da (large) | paper: 22.5 MHz | sim: 20.07 MHz (before fit 0.20) | fitted feature
+[MATCH] F2 Fig.8 kappa vs Oa (small) | paper: 1.8 MHz | sim: 1.80 MHz (before fit 0.69) | fitted feature
+[MATCH] F2 Fig.8 kappa vs Oy (small) | paper: 2.2 MHz | sim: 2.15 MHz (before fit 1.54) | fitted feature
+[MATCH] F2 Fig.8 kappa vs Da (small) | paper: 0 MHz | sim: 0.00 MHz (before fit 0.99) | fitted feature
+   same Delta with the optimal optical LO phase (not the paper's): large/Oa 6.20, large/Oy 10.23, large/Da 20.07, small/Oa 1.80, small/Oy 1.33, small/Da 0.00
+[INFO] OOS Fig.6 MC-RAQR 3-dB bandwidth at the Fig.7 baseline, fitted Delta | paper: 9.2 / 14.7 MHz | sim: 0.01 MHz (paper phase), 0.01 MHz (opt phase); flat +-3 dB 0.01 / 0.01 MHz | not used in the fit
+[INFO] OOS Fig.9 MC-RAQR capacity at 18 MHz, fitted Delta | paper: ~124 Mbps | sim: 34 Mbps | not used in the fit
+[MISMATCH] F3 conventional 4-level LO fitted to Fig.9 (48 Mbps at 18 MHz), Delta_c = 0 | paper: LO not printed | sim: no LO in 0.1-20 MHz reaches it: capacity 98-157 Mbps | Fig.9 conventional level is below what any LO gives with the Fig.9 SNR calibration
+[MISMATCH] F3 conventional 4-level LO fitted to Fig.9 (48 Mbps at 18 MHz), fitted Delta_c | paper: LO not printed | sim: no LO in 0.1-20 MHz reaches it: capacity 157-310 Mbps | Fig.9 conventional level is below what any LO gives with the Fig.9 SNR calibration
+   fitted set saved to results/mcraqr/fit_params.npy: d_beam=0.00034786232680976084, Delta_c=122914812.57170065, Delta_x=143801494.97955155, Omega_LO4=None

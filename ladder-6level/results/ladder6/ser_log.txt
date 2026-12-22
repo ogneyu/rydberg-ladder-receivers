@@ -1,0 +1,191 @@
+[MISMATCH] E_req: eigendecomposition vs direct solver at all optima | expected: same | sim: max diff 4.9e-01 dB
+
+== rms field for 16-QAM SER = 1e-3 (post SNR 17.63 dB), mV/m; dB relative to 4L ==
+  B = 1 MHz
+    4L       2.465 mV/m    +0.00 dB | at the capacity optimum     2.468 | O_LO34=0.594 D_LO34=-0.782
+    5L       5.152 mV/m    +6.40 dB | at the capacity optimum     6.031 | O_aux34=4.73 D_aux34=-3.47 O_LO45=0.385 D_LO45=-0.959
+    6La      4.076 mV/m    +4.37 dB | at the capacity optimum     5.671 | O_aux34=4.82 D_aux34=-3.41 O_LO45=0.488 D_LO45=-1.04 O_dress56=0.439 D_dress56=-0.0267
+    6Lb      3.572 mV/m    +3.22 dB | at the capacity optimum     3.625 | O_aux34=16.6 D_aux34=28.2 O_aux45=5.15 D_aux45=-30 O_LO56=0.408 D_LO56=0.249
+    5Lc      2.429 mV/m    -0.13 dB | at the capacity optimum     2.436 | O_LO34=0.627 D_LO34=-0.797 O_dress45=0.192 D_dress45=-0.068
+    6Lc      2.423 mV/m    -0.15 dB | at the capacity optimum     2.435 | O_LO34=0.651 D_LO34=-0.824 O_dress45=0.256 D_dress45=-0.108 O_dress56=0.212 D_dress56=-0.033
+  B = 5 MHz
+    4L       4.803 mV/m    +0.00 dB | at the capacity optimum     4.939 | O_LO34=2.25 D_LO34=3.59
+    5L      19.867 mV/m   +12.33 dB | at the capacity optimum    27.656 | O_aux34=6.36 D_aux34=-2.5e-06 O_LO45=7.27 D_LO45=3.27e-06
+    6La     19.867 mV/m   +12.33 dB | at the capacity optimum    27.656 | O_aux34=6.36 D_aux34=-2.5e-06 O_LO45=7.27 D_LO45=3.27e-06 O_dress56=0.0001 D_dress56=30
+    6Lb     19.599 mV/m   +12.21 dB | at the capacity optimum    31.647 | O_aux34=4.02 D_aux34=-0.681 O_aux45=9.23 D_aux45=21.1 O_LO56=40 D_LO56=0.354
+    5Lc      4.220 mV/m    -1.12 dB | at the capacity optimum     4.410 | O_LO34=2.49 D_LO34=3.5 O_dress45=0.822 D_dress45=0.264
+    6Lc      4.028 mV/m    -1.53 dB | at the capacity optimum     4.410 | O_LO34=2.6 D_LO34=3.46 O_dress45=0.981 D_dress45=0.225 O_dress56=0.67 D_dress56=-0.0582
+  B = 20 MHz
+    4L      41.120 mV/m    +0.00 dB | at the capacity optimum   244.374 | O_LO34=6.79 D_LO34=-16.9
+    5L     141.436 mV/m   +10.73 dB | at the capacity optimum   938.530 | O_aux34=9.72 D_aux34=-10.8 O_LO45=12.4 D_LO45=12.5
+    6La    141.436 mV/m   +10.73 dB | at the capacity optimum   938.530 | O_aux34=9.72 D_aux34=-10.8 O_LO45=12.4 D_LO45=12.5 O_dress56=0.0001 D_dress56=-0.987
+    6Lb    128.901 mV/m    +9.92 dB | at the capacity optimum  3308.984 | O_aux34=17.8 D_aux34=3.13 O_aux45=40 D_aux45=12.5 O_LO56=40 D_LO56=-9.3
+    5Lc     40.262 mV/m    -0.18 dB | at the capacity optimum   213.091 | O_LO34=6.78 D_LO34=-16.8 O_dress45=1.06 D_dress45=-0.687
+    6Lc     39.637 mV/m    -0.32 dB | at the capacity optimum   213.091 | O_LO34=6.76 D_LO34=-16.7 O_dress45=1.44 D_dress45=-0.583 O_dress56=1.05 D_dress56=0.104
+
+real	3m45.407s
+user	0m0.030s
+sys	0m0.031s
+[MATCH] E_req at all 18 optima: eigendecomposition vs direct solver, same frequency grid | expected: same | sim: max diff 0.0e+00 dB
+[MATCH] RK4 vs linear response, 4L, E = 1 uV/m | expected: error -> 0 | sim: rel. rms 2.5e-04
+[MATCH] RK4 vs linear response, 5L, E = 1 uV/m | expected: error -> 0 | sim: rel. rms 5.8e-06
+[MATCH] RK4 vs linear response, 6La, E = 1 uV/m | expected: error -> 0 | sim: rel. rms 5.8e-06
+[MATCH] RK4 vs linear response, 6Lb, E = 1 uV/m | expected: error -> 0 | sim: rel. rms 9.0e-05
+[MATCH] RK4 vs linear response, 5Lc, E = 1 uV/m | expected: error -> 0 | sim: rel. rms 3.5e-04
+[MATCH] RK4 vs linear response, 6Lc, E = 1 uV/m | expected: error -> 0 | sim: rel. rms 4.4e-04
+
+== B = 5 MHz: formula / linear-channel MC / master-equation MC (distortion: rms relative to the linear output) ==
+  4L    4-QAM E    0.512 mV/m SNR  -0.2 dB | SER 3.0e-01 / 3.0e-01 / 3.0e-01 | BER 1.6e-01 / 1.6e-01 / 1.6e-01 | distortion 7.2e-03
+  4L    4-QAM E    0.644 mV/m SNR   1.4 dB | SER 2.2e-01 / 2.3e-01 / 2.3e-01 | BER 1.2e-01 / 1.2e-01 / 1.2e-01 | distortion 8.9e-03
+  4L    4-QAM E    0.811 mV/m SNR   3.1 dB | SER 1.5e-01 / 1.5e-01 / 1.5e-01 | BER 7.7e-02 / 7.8e-02 / 7.8e-02 | distortion 1.1e-02
+  4L    4-QAM E    1.021 mV/m SNR   4.8 dB | SER 8.0e-02 / 8.1e-02 / 8.1e-02 | BER 4.1e-02 / 4.2e-02 / 4.2e-02 | distortion 1.4e-02
+  4L    4-QAM E    1.286 mV/m SNR   6.6 dB | SER 3.2e-02 / 3.2e-02 / 3.2e-02 | BER 1.6e-02 / 1.6e-02 / 1.6e-02 | distortion 1.7e-02
+  4L    4-QAM E    1.619 mV/m SNR   8.5 dB | SER 8.1e-03 / 7.9e-03 / 8.7e-03 | BER 4.1e-03 / 4.0e-03 / 4.4e-03 | distortion 2.2e-02
+  4L    4-QAM E    2.038 mV/m SNR  10.3 dB | SER 1.0e-03 / 9.7e-04 / 1.2e-03 | BER 5.0e-04 / 4.9e-04 / 5.8e-04 | distortion 2.8e-02
+  4L    4-QAM E    2.565 mV/m SNR  12.3 dB | SER 4.0e-05 / 4.3e-05 / 1.0e-04 | BER 2.0e-05 / 2.2e-05 / 5.0e-05 | distortion 3.5e-02
+  4L   16-QAM E    1.206 mV/m SNR   6.1 dB | SER 4.7e-01 / 4.7e-01 / 4.7e-01 | BER 1.4e-01 / 1.4e-01 / 1.4e-01 | distortion 1.7e-02
+  4L   16-QAM E    1.519 mV/m SNR   7.9 dB | SER 3.6e-01 / 3.6e-01 / 3.6e-01 | BER 1.0e-01 / 9.9e-02 / 1.0e-01 | distortion 2.1e-02
+  4L   16-QAM E    1.912 mV/m SNR   9.8 dB | SER 2.3e-01 / 2.3e-01 / 2.4e-01 | BER 6.2e-02 / 6.2e-02 / 6.4e-02 | distortion 2.7e-02
+  4L   16-QAM E    2.407 mV/m SNR  11.7 dB | SER 1.2e-01 / 1.2e-01 / 1.4e-01 | BER 3.2e-02 / 3.2e-02 / 3.5e-02 | distortion 3.4e-02
+  4L   16-QAM E    3.030 mV/m SNR  13.7 dB | SER 4.5e-02 / 4.5e-02 / 6.5e-02 | BER 1.2e-02 / 1.1e-02 / 1.7e-02 | distortion 4.2e-02
+  4L   16-QAM E    3.815 mV/m SNR  15.6 dB | SER 1.0e-02 / 9.9e-03 / 4.0e-02 | BER 2.5e-03 / 2.5e-03 / 1.0e-02 | distortion 5.4e-02
+  4L   16-QAM E    4.803 mV/m SNR  17.6 dB | SER 1.0e-03 / 9.9e-04 / 3.6e-02 | BER 2.5e-04 / 2.5e-04 / 9.4e-03 | distortion 7.0e-02
+  4L   16-QAM E    6.046 mV/m SNR  19.6 dB | SER 2.8e-05 / 2.0e-05 / 5.2e-02 | BER 7.1e-06 / 5.0e-06 / 1.4e-02 | distortion 9.0e-02
+  4L   64-QAM E    2.512 mV/m SNR  12.1 dB | SER 5.5e-01 / 5.5e-01 / 5.8e-01 | BER 1.1e-01 / 1.1e-01 / 1.2e-01 | distortion 3.5e-02
+  4L   64-QAM E    3.162 mV/m SNR  14.0 dB | SER 4.2e-01 / 4.2e-01 / 4.8e-01 | BER 7.9e-02 / 7.9e-02 / 9.4e-02 | distortion 4.5e-02
+  4L   64-QAM E    3.981 mV/m SNR  16.0 dB | SER 2.7e-01 / 2.7e-01 / 4.0e-01 | BER 4.9e-02 / 4.9e-02 / 7.6e-02 | distortion 5.7e-02
+  4L   64-QAM E    5.011 mV/m SNR  18.0 dB | SER 1.4e-01 / 1.4e-01 / 3.7e-01 | BER 2.4e-02 / 2.4e-02 / 6.9e-02 | distortion 7.1e-02
+  4L   64-QAM E    6.309 mV/m SNR  20.0 dB | SER 5.1e-02 / 4.9e-02 / 4.0e-01 | BER 8.6e-03 / 8.4e-03 / 7.9e-02 | distortion 9.2e-02
+  4L   64-QAM E    7.942 mV/m SNR  22.0 dB | SER 1.1e-02 / 1.1e-02 / 5.4e-01 | BER 1.8e-03 / 1.8e-03 / 1.1e-01 | distortion 1.2e-01
+  4L   64-QAM E    9.999 mV/m SNR  24.0 dB | SER 1.0e-03 / 9.9e-04 / 5.7e-01 | BER 1.7e-04 / 1.6e-04 / 1.2e-01 | distortion 1.5e-01
+  4L   64-QAM E   12.588 mV/m SNR  26.0 dB | SER 2.6e-05 / 2.3e-05 / 7.4e-01 | BER 4.3e-06 / 3.9e-06 / 1.8e-01 | distortion 2.1e-01
+  5L    4-QAM E    2.071 mV/m SNR   0.6 dB | SER 2.6e-01 / 2.6e-01 / 2.6e-01 | BER 1.4e-01 / 1.4e-01 / 1.4e-01 | distortion 1.1e-02
+  5L    4-QAM E    2.607 mV/m SNR   2.1 dB | SER 1.9e-01 / 1.9e-01 / 1.9e-01 | BER 1.0e-01 / 1.0e-01 / 1.0e-01 | distortion 1.3e-02
+  5L    4-QAM E    3.282 mV/m SNR   3.6 dB | SER 1.3e-01 / 1.3e-01 / 1.3e-01 | BER 6.6e-02 / 6.6e-02 / 6.6e-02 | distortion 1.7e-02
+  5L    4-QAM E    4.132 mV/m SNR   5.2 dB | SER 6.9e-02 / 7.1e-02 / 7.1e-02 | BER 3.5e-02 / 3.6e-02 / 3.6e-02 | distortion 2.2e-02
+  5L    4-QAM E    5.202 mV/m SNR   6.8 dB | SER 2.8e-02 / 2.7e-02 / 2.9e-02 | BER 1.4e-02 / 1.4e-02 / 1.5e-02 | distortion 2.6e-02
+  5L    4-QAM E    6.549 mV/m SNR   8.5 dB | SER 7.4e-03 / 7.0e-03 / 8.3e-03 | BER 3.7e-03 / 3.5e-03 / 4.2e-03 | distortion 3.4e-02
+  5L    4-QAM E    8.245 mV/m SNR  10.3 dB | SER 1.0e-03 / 9.3e-04 / 1.8e-03 | BER 5.0e-04 / 4.7e-04 / 9.0e-04 | distortion 4.3e-02
+  5L    4-QAM E   10.380 mV/m SNR  12.2 dB | SER 4.6e-05 / 2.0e-05 / 5.5e-04 | BER 2.3e-05 / 1.0e-05 / 2.8e-04 | distortion 5.6e-02
+  5L   16-QAM E    4.990 mV/m SNR   6.5 dB | SER 4.5e-01 / 4.5e-01 / 4.5e-01 | BER 1.3e-01 / 1.3e-01 / 1.3e-01 | distortion 2.7e-02
+  5L   16-QAM E    6.283 mV/m SNR   8.2 dB | SER 3.4e-01 / 3.3e-01 / 3.4e-01 | BER 9.3e-02 / 9.2e-02 / 9.5e-02 | distortion 3.4e-02
+  5L   16-QAM E    7.909 mV/m SNR  10.0 dB | SER 2.2e-01 / 2.2e-01 / 2.5e-01 | BER 5.9e-02 / 5.8e-02 / 6.7e-02 | distortion 4.4e-02
+  5L   16-QAM E    9.957 mV/m SNR  11.9 dB | SER 1.2e-01 / 1.1e-01 / 1.8e-01 | BER 3.0e-02 / 2.9e-02 / 4.8e-02 | distortion 5.6e-02
+  5L   16-QAM E   12.535 mV/m SNR  13.8 dB | SER 4.4e-02 / 4.3e-02 / 1.5e-01 | BER 1.1e-02 / 1.1e-02 / 4.0e-02 | distortion 7.0e-02
+  5L   16-QAM E   15.781 mV/m SNR  15.7 dB | SER 9.8e-03 / 9.3e-03 / 1.9e-01 | BER 2.5e-03 / 2.3e-03 / 4.9e-02 | distortion 9.0e-02
+  5L   16-QAM E   19.867 mV/m SNR  17.6 dB | SER 1.0e-03 / 9.4e-04 / 2.3e-01 | BER 2.5e-04 / 2.3e-04 / 6.3e-02 | distortion 1.2e-01
+  5L   16-QAM E   25.011 mV/m SNR  19.6 dB | SER 3.0e-05 / 3.3e-06 / 3.7e-01 | BER 7.4e-06 / 8.3e-07 / 1.1e-01 | distortion 1.6e-01
+  5L   64-QAM E   10.435 mV/m SNR  12.2 dB | SER 5.4e-01 / 5.4e-01 / 6.3e-01 | BER 1.1e-01 / 1.1e-01 / 1.4e-01 | distortion 5.9e-02
+  5L   64-QAM E   13.137 mV/m SNR  14.1 dB | SER 4.1e-01 / 4.1e-01 / 6.0e-01 | BER 7.8e-02 / 7.7e-02 / 1.3e-01 | distortion 7.6e-02
+  5L   64-QAM E   16.538 mV/m SNR  16.1 dB | SER 2.7e-01 / 2.6e-01 / 6.3e-01 | BER 4.8e-02 / 4.7e-02 / 1.4e-01 | distortion 9.9e-02
+  5L   64-QAM E   20.820 mV/m SNR  18.0 dB | SER 1.4e-01 / 1.4e-01 / 7.0e-01 | BER 2.4e-02 / 2.4e-02 / 1.6e-01 | distortion 1.2e-01
+  5L   64-QAM E   26.211 mV/m SNR  20.0 dB | SER 5.0e-02 / 4.9e-02 / 7.9e-01 | BER 8.5e-03 / 8.3e-03 / 2.1e-01 | distortion 1.7e-01
+  5L   64-QAM E   32.998 mV/m SNR  22.0 dB | SER 1.1e-02 / 9.9e-03 / 8.6e-01 | BER 1.8e-03 / 1.7e-03 / 2.6e-01 | distortion 2.2e-01
+  5L   64-QAM E   41.542 mV/m SNR  24.0 dB | SER 1.0e-03 / 9.5e-04 / 8.7e-01 | BER 1.7e-04 / 1.6e-04 / 2.7e-01 | distortion 2.8e-01
+  5L   64-QAM E   52.298 mV/m SNR  26.0 dB | SER 2.6e-05 / 2.7e-05 / 9.1e-01 | BER 4.3e-06 / 4.4e-06 / 3.2e-01 | distortion 3.8e-01
+  6La   4-QAM E    2.071 mV/m SNR   0.6 dB | SER 2.6e-01 / 2.6e-01 / 2.6e-01 | BER 1.4e-01 / 1.4e-01 / 1.4e-01 | distortion 1.1e-02
+  6La   4-QAM E    2.607 mV/m SNR   2.1 dB | SER 1.9e-01 / 1.9e-01 / 1.9e-01 | BER 1.0e-01 / 1.0e-01 / 1.0e-01 | distortion 1.3e-02
+  6La   4-QAM E    3.282 mV/m SNR   3.6 dB | SER 1.3e-01 / 1.3e-01 / 1.3e-01 | BER 6.6e-02 / 6.6e-02 / 6.6e-02 | distortion 1.7e-02
+  6La   4-QAM E    4.132 mV/m SNR   5.2 dB | SER 6.9e-02 / 7.1e-02 / 7.1e-02 | BER 3.5e-02 / 3.6e-02 / 3.6e-02 | distortion 2.2e-02
+  6La   4-QAM E    5.202 mV/m SNR   6.8 dB | SER 2.8e-02 / 2.7e-02 / 2.9e-02 | BER 1.4e-02 / 1.4e-02 / 1.5e-02 | distortion 2.6e-02
+  6La   4-QAM E    6.549 mV/m SNR   8.5 dB | SER 7.4e-03 / 7.0e-03 / 8.3e-03 | BER 3.7e-03 / 3.5e-03 / 4.2e-03 | distortion 3.4e-02
+  6La   4-QAM E    8.245 mV/m SNR  10.3 dB | SER 1.0e-03 / 9.3e-04 / 1.8e-03 | BER 5.0e-04 / 4.7e-04 / 9.0e-04 | distortion 4.3e-02
+  6La   4-QAM E   10.380 mV/m SNR  12.2 dB | SER 4.6e-05 / 2.0e-05 / 5.5e-04 | BER 2.3e-05 / 1.0e-05 / 2.8e-04 | distortion 5.6e-02
+  6La  16-QAM E    4.990 mV/m SNR   6.5 dB | SER 4.5e-01 / 4.5e-01 / 4.5e-01 | BER 1.3e-01 / 1.3e-01 / 1.3e-01 | distortion 2.7e-02
+  6La  16-QAM E    6.283 mV/m SNR   8.2 dB | SER 3.4e-01 / 3.3e-01 / 3.4e-01 | BER 9.3e-02 / 9.2e-02 / 9.5e-02 | distortion 3.4e-02
+  6La  16-QAM E    7.909 mV/m SNR  10.0 dB | SER 2.2e-01 / 2.2e-01 / 2.5e-01 | BER 5.9e-02 / 5.8e-02 / 6.7e-02 | distortion 4.4e-02
+  6La  16-QAM E    9.957 mV/m SNR  11.9 dB | SER 1.2e-01 / 1.1e-01 / 1.8e-01 | BER 3.0e-02 / 2.9e-02 / 4.8e-02 | distortion 5.6e-02
+  6La  16-QAM E   12.535 mV/m SNR  13.8 dB | SER 4.4e-02 / 4.3e-02 / 1.5e-01 | BER 1.1e-02 / 1.1e-02 / 4.0e-02 | distortion 7.0e-02
+  6La  16-QAM E   15.781 mV/m SNR  15.7 dB | SER 9.8e-03 / 9.3e-03 / 1.9e-01 | BER 2.5e-03 / 2.3e-03 / 4.9e-02 | distortion 9.0e-02
+  6La  16-QAM E   19.867 mV/m SNR  17.6 dB | SER 1.0e-03 / 9.4e-04 / 2.3e-01 | BER 2.5e-04 / 2.3e-04 / 6.3e-02 | distortion 1.2e-01
+  6La  16-QAM E   25.011 mV/m SNR  19.6 dB | SER 3.0e-05 / 3.3e-06 / 3.7e-01 | BER 7.4e-06 / 8.3e-07 / 1.1e-01 | distortion 1.6e-01
+  6La  64-QAM E   10.435 mV/m SNR  12.2 dB | SER 5.4e-01 / 5.4e-01 / 6.3e-01 | BER 1.1e-01 / 1.1e-01 / 1.4e-01 | distortion 5.9e-02
+  6La  64-QAM E   13.137 mV/m SNR  14.1 dB | SER 4.1e-01 / 4.1e-01 / 6.0e-01 | BER 7.8e-02 / 7.7e-02 / 1.3e-01 | distortion 7.6e-02
+  6La  64-QAM E   16.538 mV/m SNR  16.1 dB | SER 2.7e-01 / 2.6e-01 / 6.3e-01 | BER 4.8e-02 / 4.7e-02 / 1.4e-01 | distortion 9.9e-02
+  6La  64-QAM E   20.820 mV/m SNR  18.0 dB | SER 1.4e-01 / 1.4e-01 / 7.0e-01 | BER 2.4e-02 / 2.4e-02 / 1.6e-01 | distortion 1.2e-01
+  6La  64-QAM E   26.211 mV/m SNR  20.0 dB | SER 5.0e-02 / 4.9e-02 / 7.9e-01 | BER 8.5e-03 / 8.3e-03 / 2.1e-01 | distortion 1.7e-01
+  6La  64-QAM E   32.998 mV/m SNR  22.0 dB | SER 1.1e-02 / 9.9e-03 / 8.6e-01 | BER 1.8e-03 / 1.7e-03 / 2.6e-01 | distortion 2.2e-01
+  6La  64-QAM E   41.542 mV/m SNR  24.0 dB | SER 1.0e-03 / 9.5e-04 / 8.7e-01 | BER 1.7e-04 / 1.6e-04 / 2.7e-01 | distortion 2.8e-01
+  6La  64-QAM E   52.298 mV/m SNR  26.0 dB | SER 2.6e-05 / 2.7e-05 / 9.1e-01 | BER 4.3e-06 / 4.4e-06 / 3.2e-01 | distortion 3.8e-01
+  6Lb   4-QAM E    2.033 mV/m SNR   0.8 dB | SER 2.5e-01 / 2.6e-01 / 2.6e-01 | BER 1.4e-01 / 1.4e-01 / 1.4e-01 | distortion 5.7e-03
+  6Lb   4-QAM E    2.559 mV/m SNR   2.2 dB | SER 1.9e-01 / 1.9e-01 / 1.9e-01 | BER 9.8e-02 / 1.0e-01 / 1.0e-01 | distortion 6.9e-03
+  6Lb   4-QAM E    3.221 mV/m SNR   3.7 dB | SER 1.2e-01 / 1.2e-01 / 1.2e-01 | BER 6.3e-02 / 6.4e-02 / 6.4e-02 | distortion 8.8e-03
+  6Lb   4-QAM E    4.056 mV/m SNR   5.2 dB | SER 6.6e-02 / 6.8e-02 / 6.8e-02 | BER 3.4e-02 / 3.5e-02 / 3.4e-02 | distortion 1.1e-02
+  6Lb   4-QAM E    5.106 mV/m SNR   6.9 dB | SER 2.7e-02 / 2.7e-02 / 2.7e-02 | BER 1.4e-02 / 1.3e-02 / 1.4e-02 | distortion 1.4e-02
+  6Lb   4-QAM E    6.428 mV/m SNR   8.6 dB | SER 7.3e-03 / 6.6e-03 / 7.5e-03 | BER 3.7e-03 / 3.3e-03 / 3.7e-03 | distortion 1.8e-02
+  6Lb   4-QAM E    8.092 mV/m SNR  10.3 dB | SER 1.0e-03 / 9.6e-04 / 1.2e-03 | BER 5.0e-04 / 4.8e-04 / 6.1e-04 | distortion 2.3e-02
+  6Lb   4-QAM E   10.187 mV/m SNR  12.2 dB | SER 4.8e-05 / 2.0e-05 / 1.2e-04 | BER 2.4e-05 / 1.0e-05 / 6.0e-05 | distortion 2.9e-02
+  6Lb  16-QAM E    4.923 mV/m SNR   6.6 dB | SER 4.4e-01 / 4.4e-01 / 4.4e-01 | BER 1.3e-01 / 1.3e-01 / 1.3e-01 | distortion 1.4e-02
+  6Lb  16-QAM E    6.198 mV/m SNR   8.3 dB | SER 3.3e-01 / 3.3e-01 / 3.3e-01 | BER 9.2e-02 / 9.1e-02 / 9.1e-02 | distortion 1.8e-02
+  6Lb  16-QAM E    7.802 mV/m SNR  10.1 dB | SER 2.2e-01 / 2.2e-01 / 2.3e-01 | BER 5.8e-02 / 5.7e-02 / 6.1e-02 | distortion 2.2e-02
+  6Lb  16-QAM E    9.823 mV/m SNR  11.9 dB | SER 1.1e-01 / 1.1e-01 / 1.3e-01 | BER 3.0e-02 / 2.9e-02 / 3.4e-02 | distortion 2.7e-02
+  6Lb  16-QAM E   12.366 mV/m SNR  13.8 dB | SER 4.3e-02 / 4.2e-02 / 7.3e-02 | BER 1.1e-02 / 1.1e-02 / 1.9e-02 | distortion 3.5e-02
+  6Lb  16-QAM E   15.568 mV/m SNR  15.7 dB | SER 9.8e-03 / 9.0e-03 / 4.9e-02 | BER 2.4e-03 / 2.3e-03 / 1.2e-02 | distortion 4.5e-02
+  6Lb  16-QAM E   19.599 mV/m SNR  17.6 dB | SER 1.0e-03 / 9.0e-04 / 6.6e-02 | BER 2.5e-04 / 2.2e-04 / 1.7e-02 | distortion 6.1e-02
+  6Lb  16-QAM E   24.674 mV/m SNR  19.6 dB | SER 3.0e-05 / 2.3e-05 / 7.4e-02 | BER 7.5e-06 / 5.8e-06 / 1.9e-02 | distortion 7.3e-02
+  6Lb  64-QAM E   10.304 mV/m SNR  12.3 dB | SER 5.4e-01 / 5.4e-01 / 5.7e-01 | BER 1.1e-01 / 1.1e-01 / 1.2e-01 | distortion 3.0e-02
+  6Lb  64-QAM E   12.972 mV/m SNR  14.2 dB | SER 4.1e-01 / 4.1e-01 / 4.9e-01 | BER 7.8e-02 / 7.7e-02 / 9.6e-02 | distortion 3.8e-02
+  6Lb  64-QAM E   16.331 mV/m SNR  16.1 dB | SER 2.7e-01 / 2.6e-01 / 4.4e-01 | BER 4.8e-02 / 4.7e-02 / 8.5e-02 | distortion 4.9e-02
+  6Lb  64-QAM E   20.559 mV/m SNR  18.0 dB | SER 1.4e-01 / 1.4e-01 / 4.4e-01 | BER 2.4e-02 / 2.4e-02 / 8.7e-02 | distortion 6.2e-02
+  6Lb  64-QAM E   25.883 mV/m SNR  20.0 dB | SER 5.0e-02 / 4.8e-02 / 5.3e-01 | BER 8.5e-03 / 8.0e-03 / 1.1e-01 | distortion 8.3e-02
+  6Lb  64-QAM E   32.584 mV/m SNR  22.0 dB | SER 1.1e-02 / 1.0e-02 / 5.9e-01 | BER 1.8e-03 / 1.7e-03 / 1.3e-01 | distortion 1.1e-01
+  6Lb  64-QAM E   41.021 mV/m SNR  24.0 dB | SER 1.0e-03 / 9.7e-04 / 6.2e-01 | BER 1.7e-04 / 1.6e-04 / 1.4e-01 | distortion 1.3e-01
+  6Lb  64-QAM E   51.643 mV/m SNR  26.0 dB | SER 2.6e-05 / 4.3e-05 / 7.4e-01 | BER 4.3e-06 / 7.2e-06 / 1.9e-01 | distortion 1.9e-01
+  5Lc   4-QAM E    0.451 mV/m SNR  -0.4 dB | SER 3.1e-01 / 3.1e-01 / 3.1e-01 | BER 1.7e-01 / 1.7e-01 / 1.7e-01 | distortion 5.3e-03
+  5Lc   4-QAM E    0.567 mV/m SNR   1.3 dB | SER 2.3e-01 / 2.3e-01 / 2.3e-01 | BER 1.2e-01 / 1.3e-01 / 1.2e-01 | distortion 6.7e-03
+  5Lc   4-QAM E    0.714 mV/m SNR   3.0 dB | SER 1.5e-01 / 1.5e-01 / 1.5e-01 | BER 7.9e-02 / 8.1e-02 / 8.0e-02 | distortion 8.2e-03
+  5Lc   4-QAM E    0.899 mV/m SNR   4.8 dB | SER 8.2e-02 / 8.4e-02 / 8.3e-02 | BER 4.2e-02 / 4.3e-02 / 4.2e-02 | distortion 1.1e-02
+  5Lc   4-QAM E    1.132 mV/m SNR   6.6 dB | SER 3.3e-02 / 3.3e-02 / 3.2e-02 | BER 1.7e-02 / 1.6e-02 / 1.6e-02 | distortion 1.3e-02
+  5Lc   4-QAM E    1.425 mV/m SNR   8.4 dB | SER 8.2e-03 / 7.9e-03 / 8.4e-03 | BER 4.1e-03 / 4.0e-03 / 4.2e-03 | distortion 1.6e-02
+  5Lc   4-QAM E    1.794 mV/m SNR  10.3 dB | SER 1.0e-03 / 1.0e-03 / 1.0e-03 | BER 5.0e-04 / 5.0e-04 / 5.2e-04 | distortion 2.1e-02
+  5Lc   4-QAM E    2.258 mV/m SNR  12.3 dB | SER 3.9e-05 / 4.3e-05 / 7.0e-05 | BER 2.0e-05 / 2.2e-05 / 3.5e-05 | distortion 2.7e-02
+  5Lc  16-QAM E    1.060 mV/m SNR   6.0 dB | SER 4.8e-01 / 4.8e-01 / 4.8e-01 | BER 1.4e-01 / 1.4e-01 / 1.4e-01 | distortion 1.3e-02
+  5Lc  16-QAM E    1.335 mV/m SNR   7.9 dB | SER 3.6e-01 / 3.6e-01 / 3.6e-01 | BER 1.0e-01 / 1.0e-01 / 1.0e-01 | distortion 1.6e-02
+  5Lc  16-QAM E    1.680 mV/m SNR   9.8 dB | SER 2.3e-01 / 2.3e-01 / 2.4e-01 | BER 6.3e-02 / 6.2e-02 / 6.3e-02 | distortion 2.0e-02
+  5Lc  16-QAM E    2.115 mV/m SNR  11.7 dB | SER 1.2e-01 / 1.2e-01 / 1.3e-01 | BER 3.2e-02 / 3.2e-02 / 3.3e-02 | distortion 2.6e-02
+  5Lc  16-QAM E    2.663 mV/m SNR  13.7 dB | SER 4.6e-02 / 4.5e-02 / 5.4e-02 | BER 1.2e-02 / 1.1e-02 / 1.4e-02 | distortion 3.2e-02
+  5Lc  16-QAM E    3.352 mV/m SNR  15.6 dB | SER 1.0e-02 / 1.0e-02 / 2.0e-02 | BER 2.5e-03 / 2.5e-03 / 5.1e-03 | distortion 4.1e-02
+  5Lc  16-QAM E    4.220 mV/m SNR  17.6 dB | SER 1.0e-03 / 9.2e-04 / 7.8e-03 | BER 2.5e-04 / 2.3e-04 / 2.0e-03 | distortion 5.1e-02
+  5Lc  16-QAM E    5.313 mV/m SNR  19.6 dB | SER 2.8e-05 / 2.0e-05 / 1.4e-02 | BER 7.1e-06 / 5.0e-06 / 3.5e-03 | distortion 6.7e-02
+  5Lc  64-QAM E    2.206 mV/m SNR  12.1 dB | SER 5.5e-01 / 5.5e-01 / 5.6e-01 | BER 1.1e-01 / 1.1e-01 / 1.2e-01 | distortion 2.7e-02
+  5Lc  64-QAM E    2.778 mV/m SNR  14.0 dB | SER 4.2e-01 / 4.2e-01 / 4.5e-01 | BER 8.0e-02 / 7.9e-02 / 8.5e-02 | distortion 3.4e-02
+  5Lc  64-QAM E    3.497 mV/m SNR  16.0 dB | SER 2.7e-01 / 2.7e-01 / 3.4e-01 | BER 4.9e-02 / 4.9e-02 / 6.2e-02 | distortion 4.3e-02
+  5Lc  64-QAM E    4.402 mV/m SNR  18.0 dB | SER 1.4e-01 / 1.4e-01 / 2.6e-01 | BER 2.4e-02 / 2.4e-02 / 4.6e-02 | distortion 5.3e-02
+  5Lc  64-QAM E    5.542 mV/m SNR  20.0 dB | SER 5.1e-02 / 5.0e-02 / 2.4e-01 | BER 8.6e-03 / 8.4e-03 / 4.4e-02 | distortion 6.9e-02
+  5Lc  64-QAM E    6.977 mV/m SNR  22.0 dB | SER 1.1e-02 / 1.1e-02 / 3.0e-01 | BER 1.8e-03 / 1.8e-03 / 5.6e-02 | distortion 8.8e-02
+  5Lc  64-QAM E    8.783 mV/m SNR  24.0 dB | SER 1.0e-03 / 1.0e-03 / 3.3e-01 | BER 1.7e-04 / 1.7e-04 / 6.3e-02 | distortion 1.1e-01
+  5Lc  64-QAM E   11.058 mV/m SNR  26.0 dB | SER 2.5e-05 / 3.0e-05 / 4.8e-01 | BER 4.2e-06 / 5.0e-06 / 9.6e-02 | distortion 1.4e-01
+  6Lc   4-QAM E    0.431 mV/m SNR  -0.6 dB | SER 3.2e-01 / 3.2e-01 / 3.2e-01 | BER 1.7e-01 / 1.8e-01 / 1.7e-01 | distortion 4.5e-03
+  6Lc   4-QAM E    0.542 mV/m SNR   1.2 dB | SER 2.4e-01 / 2.4e-01 / 2.4e-01 | BER 1.3e-01 / 1.3e-01 / 1.3e-01 | distortion 5.8e-03
+  6Lc   4-QAM E    0.682 mV/m SNR   2.9 dB | SER 1.5e-01 / 1.6e-01 / 1.6e-01 | BER 8.1e-02 / 8.2e-02 / 8.2e-02 | distortion 6.9e-03
+  6Lc   4-QAM E    0.859 mV/m SNR   4.7 dB | SER 8.3e-02 / 8.5e-02 / 8.5e-02 | BER 4.3e-02 / 4.3e-02 / 4.3e-02 | distortion 9.0e-03
+  6Lc   4-QAM E    1.082 mV/m SNR   6.6 dB | SER 3.3e-02 / 3.3e-02 / 3.3e-02 | BER 1.7e-02 / 1.7e-02 / 1.7e-02 | distortion 1.1e-02
+  6Lc   4-QAM E    1.362 mV/m SNR   8.4 dB | SER 8.3e-03 / 7.8e-03 / 8.3e-03 | BER 4.1e-03 / 3.9e-03 / 4.2e-03 | distortion 1.4e-02
+  6Lc   4-QAM E    1.714 mV/m SNR  10.3 dB | SER 1.0e-03 / 9.9e-04 / 1.0e-03 | BER 5.0e-04 / 4.9e-04 / 5.0e-04 | distortion 1.8e-02
+  6Lc   4-QAM E    2.158 mV/m SNR  12.3 dB | SER 3.9e-05 / 2.3e-05 / 6.0e-05 | BER 1.9e-05 / 1.2e-05 / 3.0e-05 | distortion 2.3e-02
+  6Lc  16-QAM E    1.012 mV/m SNR   6.0 dB | SER 4.8e-01 / 4.8e-01 / 4.8e-01 | BER 1.4e-01 / 1.4e-01 / 1.4e-01 | distortion 1.1e-02
+  6Lc  16-QAM E    1.274 mV/m SNR   7.9 dB | SER 3.6e-01 / 3.6e-01 / 3.6e-01 | BER 1.0e-01 / 1.0e-01 / 1.0e-01 | distortion 1.4e-02
+  6Lc  16-QAM E    1.603 mV/m SNR   9.8 dB | SER 2.4e-01 / 2.3e-01 / 2.4e-01 | BER 6.3e-02 / 6.3e-02 / 6.3e-02 | distortion 1.8e-02
+  6Lc  16-QAM E    2.019 mV/m SNR  11.7 dB | SER 1.2e-01 / 1.2e-01 / 1.3e-01 | BER 3.2e-02 / 3.2e-02 / 3.3e-02 | distortion 2.3e-02
+  6Lc  16-QAM E    2.541 mV/m SNR  13.7 dB | SER 4.6e-02 / 4.5e-02 / 5.1e-02 | BER 1.2e-02 / 1.1e-02 / 1.3e-02 | distortion 2.8e-02
+  6Lc  16-QAM E    3.199 mV/m SNR  15.6 dB | SER 1.0e-02 / 9.9e-03 / 1.6e-02 | BER 2.5e-03 / 2.5e-03 / 4.0e-03 | distortion 3.6e-02
+  6Lc  16-QAM E    4.028 mV/m SNR  17.6 dB | SER 1.0e-03 / 9.0e-04 / 4.3e-03 | BER 2.5e-04 / 2.3e-04 / 1.1e-03 | distortion 4.4e-02
+  6Lc  16-QAM E    5.070 mV/m SNR  19.6 dB | SER 2.8e-05 / 2.7e-05 / 4.7e-03 | BER 7.1e-06 / 6.7e-06 / 1.2e-03 | distortion 5.7e-02
+  6Lc  64-QAM E    2.105 mV/m SNR  12.1 dB | SER 5.6e-01 / 5.5e-01 / 5.6e-01 | BER 1.1e-01 / 1.1e-01 / 1.1e-01 | distortion 2.3e-02
+  6Lc  64-QAM E    2.650 mV/m SNR  14.0 dB | SER 4.2e-01 / 4.2e-01 / 4.4e-01 | BER 8.0e-02 / 7.9e-02 / 8.4e-02 | distortion 2.9e-02
+  6Lc  64-QAM E    3.336 mV/m SNR  16.0 dB | SER 2.7e-01 / 2.7e-01 / 3.1e-01 | BER 4.9e-02 / 4.9e-02 / 5.7e-02 | distortion 3.8e-02
+  6Lc  64-QAM E    4.200 mV/m SNR  18.0 dB | SER 1.4e-01 / 1.4e-01 / 2.2e-01 | BER 2.4e-02 / 2.4e-02 / 3.9e-02 | distortion 4.6e-02
+  6Lc  64-QAM E    5.288 mV/m SNR  20.0 dB | SER 5.1e-02 / 4.9e-02 / 1.8e-01 | BER 8.6e-03 / 8.3e-03 / 3.2e-02 | distortion 5.8e-02
+  6Lc  64-QAM E    6.657 mV/m SNR  22.0 dB | SER 1.1e-02 / 1.1e-02 / 2.1e-01 | BER 1.8e-03 / 1.8e-03 / 3.9e-02 | distortion 7.6e-02
+  6Lc  64-QAM E    8.381 mV/m SNR  24.0 dB | SER 1.0e-03 / 9.7e-04 / 2.4e-01 | BER 1.7e-04 / 1.6e-04 / 4.5e-02 | distortion 9.2e-02
+  6Lc  64-QAM E   10.551 mV/m SNR  26.0 dB | SER 2.5e-05 / 2.7e-05 / 3.8e-01 | BER 4.2e-06 / 4.4e-06 / 7.1e-02 | distortion 1.2e-01
+
+== Thermal average at the SAME operating points (not re-optimised), B = 5 MHz, 16-QAM SER 1e-3 ==
+    4L       9.918 mV/m    +0.00 dB vs 4L  (+6.3 dB vs atoms at rest)
+    5L     181.861 mV/m   +25.27 dB vs 4L  (+19.2 dB vs atoms at rest)
+    6La    181.861 mV/m   +25.27 dB vs 4L  (+19.2 dB vs atoms at rest)
+    6Lb    102.814 mV/m   +20.31 dB vs 4L  (+14.4 dB vs atoms at rest)
+    5Lc      8.916 mV/m    -0.93 dB vs 4L  (+6.5 dB vs atoms at rest)
+    6Lc      8.728 mV/m    -1.11 dB vs 4L  (+6.7 dB vs atoms at rest)
+  4L: saved 13.630 dB(mV/m); best of 24 extra starts 13.630 (24 starts within 0.02 dB); 6Lc saved 12.101
+  5Lc: saved 12.507 dB(mV/m); best of 24 extra starts 12.507 (13 starts within 0.02 dB); 6Lc saved 12.101

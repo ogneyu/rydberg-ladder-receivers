@@ -1,0 +1,23 @@
+
+== Doppler check at the Doppler-free optima (variant transit, E = 1 mV/m) ==
+   B =    1 MHz  4L  : no Doppler    3.519 -> Doppler    2.016 Mbit/s (probe field transmission 0.68)
+   B =    1 MHz  5L  : no Doppler    2.076 -> Doppler    0.427 Mbit/s (probe field transmission 0.68)
+   B =    1 MHz  6La : no Doppler    2.234 -> Doppler    0.470 Mbit/s (probe field transmission 0.68)
+   B =    1 MHz  6Lb : no Doppler    2.525 -> Doppler    0.438 Mbit/s (probe field transmission 0.67)
+   B =    1 MHz  5Lc : no Doppler    3.537 -> Doppler    2.088 Mbit/s (probe field transmission 0.68)
+   B =    1 MHz  6Lc : no Doppler    3.538 -> Doppler    2.090 Mbit/s (probe field transmission 0.68)
+     ratios with Doppler: 5L/4L = 0.21, 6La/5L = 1.10, 6Lb/5L = 1.03, 6Lc/4L = 1.04, best 6-level / best other = 1.00
+   B =    5 MHz  4L  : no Doppler   12.617 -> Doppler    4.787 Mbit/s (probe field transmission 0.68)
+   B =    5 MHz  5L  : no Doppler    5.170 -> Doppler    0.577 Mbit/s (probe field transmission 0.69)
+   B =    5 MHz  6La : no Doppler    5.170 -> Doppler    0.577 Mbit/s (probe field transmission 0.69)
+   B =    5 MHz  6Lb : no Doppler    3.172 -> Doppler    0.305 Mbit/s (probe field transmission 0.68)
+   B =    5 MHz  5Lc : no Doppler   13.219 -> Doppler    4.931 Mbit/s (probe field transmission 0.68)
+   B =    5 MHz  6Lc : no Doppler   13.310 -> Doppler    4.752 Mbit/s (probe field transmission 0.68)
+     ratios with Doppler: 5L/4L = 0.12, 6La/5L = 1.00, 6Lb/5L = 0.53, 6Lc/4L = 0.99, best 6-level / best other = 0.96
+   B =   20 MHz  4L  : no Doppler    9.973 -> Doppler    1.748 Mbit/s (probe field transmission 0.68)
+   B =   20 MHz  5L  : no Doppler    3.566 -> Doppler    0.230 Mbit/s (probe field transmission 0.68)
+   B =   20 MHz  6La : no Doppler    3.573 -> Doppler    0.237 Mbit/s (probe field transmission 0.68)
+   B =   20 MHz  6Lb : no Doppler    1.317 -> Doppler    0.080 Mbit/s (probe field transmission 0.68)
+   B =   20 MHz  5Lc : no Doppler   10.350 -> Doppler    1.792 Mbit/s (probe field transmission 0.68)
+   B =   20 MHz  6Lc : no Doppler   10.517 -> Doppler    1.747 Mbit/s (probe field transmission 0.68)
+     ratios with Doppler: 5L/4L = 0.13, 6La/5L = 1.03, 6Lb/5L = 0.35, 6Lc/4L = 1.00, best 6-level / best other = 0.97

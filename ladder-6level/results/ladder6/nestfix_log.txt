@@ -1,0 +1,32 @@
+
+== Final nesting pass on the saved optima (variant transit) ==
+   B =    1 MHz: raised parents: none
+     5L/4L = 0.59 | 6La/5L = 1.076, 6Lb/5L = 1.22 | 5Lc/4L = 1.005, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   B =    5 MHz: raised parents: 5Lc 13.219->13.310
+     5L/4L = 0.41 | 6La/5L = 1.000, 6Lb/5L = 0.61 | 5Lc/4L = 1.055, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   B =   20 MHz: raised parents: 5L 3.566->3.573, 5Lc 10.350->10.517
+     5L/4L = 0.36 | 6La/5L = 1.000, 6Lb/5L = 0.37 | 5Lc/4L = 1.054, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+
+== Final nesting pass on the saved optima (variant notransit) ==
+   B =    1 MHz: raised parents: 5Lc 18.281->18.281
+     5L/4L = 0.71 | 6La/5L = 1.021, 6Lb/5L = 1.18 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   B =    5 MHz: raised parents: 5Lc 77.115->79.013
+     5L/4L = 0.81 | 6La/5L = 1.000, 6Lb/5L = 1.04 | 5Lc/4L = 1.025, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   B =   20 MHz: raised parents: none
+     5L/4L = 0.82 | 6La/5L = 1.148, 6Lb/5L = 1.07 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+
+== Final nesting pass on the saved optima (variant fit_mc) ==
+   B =    1 MHz: raised parents: 5L 12.720->12.720
+     5L/4L = 0.76 | 6La/5L = 1.000, 6Lb/5L = 0.98 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   B =    5 MHz: raised parents: 5L 60.529->62.625, 5Lc 76.190->76.271
+     5L/4L = 0.83 | 6La/5L = 1.000, 6Lb/5L = 0.84 | 5Lc/4L = 1.006, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   B =   20 MHz: raised parents: none
+     5L/4L = 0.76 | 6La/5L = 1.030, 6Lb/5L = 0.61 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+
+== Final nesting pass on the saved optima (variant fit_harn) ==
+   B =    1 MHz: raised parents: none
+     5L/4L = 0.57 | 6La/5L = 1.000, 6Lb/5L = 1.01 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   B =    5 MHz: raised parents: 5L 7.599->7.599, 5Lc 9.115->10.927
+     5L/4L = 0.85 | 6La/5L = 1.000, 6Lb/5L = 0.87 | 5Lc/4L = 1.221, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000
+   B =   20 MHz: raised parents: 5L 11.780->11.997, 5Lc 16.054->16.321
+     5L/4L = 0.91 | 6La/5L = 1.000, 6Lb/5L = 0.31 | 5Lc/4L = 1.242, 6Lc/5Lc = 1.000 | best 6-level / best other = 1.000

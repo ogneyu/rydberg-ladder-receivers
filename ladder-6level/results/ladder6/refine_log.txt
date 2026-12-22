@@ -1,0 +1,48 @@
+
+== Nesting-consistent optimisation of the capacity (variant transit, E = 1 mV/m, 2 random starts, 300 evaluations per start, 2 rounds) ==
+   B =    1 MHz  4L   C* =    3.519 Mbit/s; controls (MHz) O_LO34=0.616 D_LO34=-0.793
+   B =    1 MHz  5L   C* =    2.076 Mbit/s; controls (MHz) O_aux34=4.9 D_aux34=-1.59 O_LO45=0.344 D_LO45=3.1
+   B =    1 MHz  6La  C* =    2.234 Mbit/s; controls (MHz) O_aux34=4.85 D_aux34=-1.72 O_LO45=0.374 D_LO45=3.15 O_dress56=0.224 D_dress56=-1.57e-08
+   B =    1 MHz  6Lb  C* =    2.525 Mbit/s; controls (MHz) O_aux34=16.3 D_aux34=28.2 O_aux45=4.77 D_aux45=-30 O_LO56=0.37 D_LO56=0.251
+   B =    1 MHz  5Lc  C* =    3.537 Mbit/s; controls (MHz) O_LO34=0.638 D_LO34=-0.801 O_dress45=0.143 D_dress45=-0.0794
+   B =    1 MHz  6Lc  C* =    3.538 Mbit/s; controls (MHz) O_LO34=0.638 D_LO34=-0.801 O_dress45=0.143 D_dress45=-0.0795 O_dress56=0.0947 D_dress56=-1.08e-09
+   B =    5 MHz  4L   C* =   12.617 Mbit/s; controls (MHz) O_LO34=2.35 D_LO34=3.93
+   B =    5 MHz  5L   C* =    5.170 Mbit/s; controls (MHz) O_aux34=4.62 D_aux34=5.11e-08 O_LO45=7.03 D_LO45=3.35e-07
+   B =    5 MHz  6La  C* =    5.170 Mbit/s; controls (MHz) O_aux34=4.62 D_aux34=0.000343 O_LO45=7.03 D_LO45=-0.000198 O_dress56=0.00195 D_dress56=30
+   B =    5 MHz  6Lb  C* =    3.172 Mbit/s; controls (MHz) O_aux34=15.3 D_aux34=28 O_aux45=15.5 D_aux45=-30 O_LO56=1.42 D_LO56=2.64
+   B =    5 MHz  5Lc  C* =   13.219 Mbit/s; controls (MHz) O_LO34=2.36 D_LO34=3.88 O_dress45=0.35 D_dress45=0.183
+   B =    5 MHz  6Lc  C* =   13.310 Mbit/s; controls (MHz) O_LO34=2.55 D_LO34=3.79 O_dress45=0.397 D_dress45=0.236 O_dress56=0.0001 D_dress56=1.98e-11
+   B =   20 MHz  4L   C* =    9.973 Mbit/s; controls (MHz) O_LO34=3.07 D_LO34=5.73
+   B =   20 MHz  5L   C* =    3.566 Mbit/s; controls (MHz) O_aux34=5.58 D_aux34=0.0282 O_LO45=9.48 D_LO45=-0.0627
+   B =   20 MHz  6La  C* =    3.573 Mbit/s; controls (MHz) O_aux34=5.67 D_aux34=0.000611 O_LO45=9.37 D_LO45=-0.00134 O_dress56=0.0001 D_dress56=8.72e-10
+   B =   20 MHz  6Lb  C* =    1.317 Mbit/s; controls (MHz) O_aux34=12.9 D_aux34=-30 O_aux45=36.1 D_aux45=6.53 O_LO56=40 D_LO56=-7.08
+   B =   20 MHz  5Lc  C* =   10.350 Mbit/s; controls (MHz) O_LO34=3.24 D_LO34=5.73 O_dress45=1.2 D_dress45=1.25e-07
+   B =   20 MHz  6Lc  C* =   10.517 Mbit/s; controls (MHz) O_LO34=3.13 D_LO34=5.5 O_dress45=0.749 D_dress45=1.21e-07 O_dress56=0.000169 D_dress56=-2.21e-12
+   optimum-to-optimum ratios (child/parent = gain of the extra level(s)):
+     B =    1 MHz: 5L/4L = 0.59 | 6La/5L = 1.076, 6Lb/5L = 1.22 | 5Lc/4L = 1.005, 6Lc/5Lc = 1.000, 6Lc/4L = 1.005 | best 6-level / best other = 1.000
+     B =    5 MHz: 5L/4L = 0.41 | 6La/5L = 1.000, 6Lb/5L = 0.61 | 5Lc/4L = 1.048, 6Lc/5Lc = 1.007, 6Lc/4L = 1.055 | best 6-level / best other = 1.007
+     B =   20 MHz: 5L/4L = 0.36 | 6La/5L = 1.002, 6Lb/5L = 0.37 | 5Lc/4L = 1.038, 6Lc/5Lc = 1.016, 6Lc/4L = 1.054 | best 6-level / best other = 1.016
+
+== Nesting-consistent optimisation of the capacity (variant notransit, E = 1 mV/m, 2 random starts, 300 evaluations per start, 2 rounds) ==
+   B =    1 MHz  4L   C* =   18.281 Mbit/s; controls (MHz) O_LO34=0.553 D_LO34=-0.76
+   B =    1 MHz  5L   C* =   12.991 Mbit/s; controls (MHz) O_aux34=0.846 D_aux34=5.64 O_LO45=10.2 D_LO45=0.00933
+   B =    1 MHz  6La  C* =   13.266 Mbit/s; controls (MHz) O_aux34=0.702 D_aux34=0.652 O_LO45=0.621 D_LO45=-9.22 O_dress56=26.3 D_dress56=12.2
+   B =    1 MHz  6Lb  C* =   15.286 Mbit/s; controls (MHz) O_aux34=5.5 D_aux34=14.3 O_aux45=6.89 D_aux45=-19.1 O_LO56=10.2 D_LO56=1.1
+   B =    1 MHz  5Lc  C* =   18.281 Mbit/s; controls (MHz) O_LO34=0.553 D_LO34=0.76 O_dress45=0.000263 D_dress45=2.33
+   B =    1 MHz  6Lc  C* =   18.281 Mbit/s; controls (MHz) O_LO34=0.553 D_LO34=0.76 O_dress45=0.0001 D_dress45=30 O_dress56=0.0001 D_dress56=-3.05e-09
+   B =    5 MHz  4L   C* =   77.078 Mbit/s; controls (MHz) O_LO34=1.67 D_LO34=4.26
+   B =    5 MHz  5L   C* =   62.609 Mbit/s; controls (MHz) O_aux34=4 D_aux34=0.872 O_LO45=4.68 D_LO45=-0.85
+   B =    5 MHz  6La  C* =   62.609 Mbit/s; controls (MHz) O_aux34=4 D_aux34=0.872 O_LO45=4.68 D_LO45=-0.85 O_dress56=0.0001 D_dress56=2.16e-11
+   B =    5 MHz  6Lb  C* =   64.943 Mbit/s; controls (MHz) O_aux34=14.5 D_aux34=22.3 O_aux45=25 D_aux45=-29.8 O_LO56=16.1 D_LO56=1.33
+   B =    5 MHz  5Lc  C* =   77.115 Mbit/s; controls (MHz) O_LO34=1.75 D_LO34=4.22 O_dress45=0.112 D_dress45=1.13e-07
+   B =    5 MHz  6Lc  C* =   79.013 Mbit/s; controls (MHz) O_LO34=1.58 D_LO34=4.18 O_dress45=0.302 D_dress45=9.45e-08 O_dress56=0.0001 D_dress56=4.73e-10
+   B =   20 MHz  4L   C* =  199.199 Mbit/s; controls (MHz) O_LO34=3.64 D_LO34=-17.7
+   B =   20 MHz  5L   C* =  163.394 Mbit/s; controls (MHz) O_aux34=15.1 D_aux34=4.52 O_LO45=18.4 D_LO45=-4.57
+   B =   20 MHz  6La  C* =  187.615 Mbit/s; controls (MHz) O_aux34=20.5 D_aux34=-2.87 O_LO45=25.8 D_LO45=2.97 O_dress56=3.17 D_dress56=-12.6
+   B =   20 MHz  6Lb  C* =  174.905 Mbit/s; controls (MHz) O_aux34=16.8 D_aux34=-0.272 O_aux45=25.5 D_aux45=-4.75 O_LO56=18.5 D_LO56=12.2
+   B =   20 MHz  5Lc  C* =  199.199 Mbit/s; controls (MHz) O_LO34=3.64 D_LO34=-17.7 O_dress45=0.0001 D_dress45=6.76e-12
+   B =   20 MHz  6Lc  C* =  199.199 Mbit/s; controls (MHz) O_LO34=3.64 D_LO34=-17.7 O_dress45=0.0001 D_dress45=6.9e-12 O_dress56=0.000119 D_dress56=1.25e-12
+   optimum-to-optimum ratios (child/parent = gain of the extra level(s)):
+     B =    1 MHz: 5L/4L = 0.71 | 6La/5L = 1.021, 6Lb/5L = 1.18 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000, 6Lc/4L = 1.000 | best 6-level / best other = 1.000
+     B =    5 MHz: 5L/4L = 0.81 | 6La/5L = 1.000, 6Lb/5L = 1.04 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.025, 6Lc/4L = 1.025 | best 6-level / best other = 1.025
+     B =   20 MHz: 5L/4L = 0.82 | 6La/5L = 1.148, 6Lb/5L = 1.07 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000, 6Lc/4L = 1.000 | best 6-level / best other = 1.000

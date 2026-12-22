@@ -1,0 +1,128 @@
+
+######## fitted parameter set 'fit_mc': MC-RAQR set: paper-like variant + Delta_c/2pi = 19.56 MHz fitted to Figs. 7/8 ########
+
+== Random screening (same cell, lasers, ARC decays, read-out, MW limits) ==
+   MW Rabi in [0.1, 40] MHz (log-uniform), |Delta| <= 30 MHz; read-out BCOD opt phase
+   [fit_mc] 4L: 600 points in 13 s
+   [fit_mc] 5L: 2500 points in 84 s
+   [fit_mc] 6La: 4000 points in 193 s
+   [fit_mc] 6Lb: 4000 points in 149 s
+   [fit_mc] 5Lc: 2500 points in 62 s
+   [fit_mc] 6Lc: 4000 points in 159 s
+
+== Comparison of the architectures (best of the random screening) ==
+
+   --- physics variant: fit_mc (gamma_transit/2pi = 0 kHz, L = 10 cm) ---
+   best DC kappa_E (m/V) with flat (+-3 dB) band >= target
+   target            4L          5L         6La         6Lb         5Lc         6Lc
+     0.5 MHz  3.442e+01   2.269e+00   4.092e+00   3.369e-01   2.801e+01   3.152e+01
+     1.0 MHz  3.442e+01   2.269e+00   4.092e+00   3.369e-01   2.801e+01   3.152e+01
+     2.0 MHz  3.442e+01   2.269e+00   4.092e+00   3.369e-01   2.801e+01   3.152e+01
+     5.0 MHz          -   7.212e-34   3.089e+00   1.867e-03   1.832e+01   1.606e+01
+    10.0 MHz          -           -           -           -           -           -
+    20.0 MHz          -           -           -           -           -           -
+   shot-noise-limited capacity (Mbit/s), signal field E = 1 mV/m, best operating point per B
+   B                 4L          5L         6La         6Lb         5Lc         6Lc   6La/5L 6Lb/5L 6Lc/4L 5Lc/4L
+     0.5 MHz      8.600       4.568       5.551       1.863       8.260       8.495     1.21   0.41   0.99   0.96
+     1.0 MHz     16.197       8.084      10.127       2.747      15.471      16.014     1.25   0.34   0.99   0.96
+     2.0 MHz     30.546      14.305      18.458       3.960      29.033      30.219     1.29   0.28   0.99   0.95
+     5.0 MHz     73.104      33.081      43.193      18.380      69.059      72.401     1.31   0.56   0.99   0.94
+    10.0 MHz    129.963      53.640      70.974      18.495     121.355     128.200     1.32   0.34   0.99   0.93
+    20.0 MHz    183.107      75.564      79.437      16.591     165.867     178.345     1.05   0.22   0.97   0.91
+   shot-noise-limited capacity (Mbit/s), signal field E = 0.01 mV/m, best operating point per B
+   B                 4L          5L         6La         6Lb         5Lc         6Lc   6La/5L 6Lb/5L 6Lc/4L 5Lc/4L
+     0.5 MHz      2.002       0.049       0.143       0.001       1.689       1.905     2.89   0.02   0.95   0.84
+     1.0 MHz      3.089       0.039       0.153       0.001       2.471       2.929     3.96   0.02   0.95   0.80
+     2.0 MHz      4.622       0.041       0.168       0.001       3.484       4.363     4.15   0.02   0.94   0.75
+     5.0 MHz      9.241       0.082       1.146       0.167       6.595       8.762    13.95   2.03   0.95   0.71
+    10.0 MHz     10.074       0.074       0.722       0.089       6.556       9.345     9.76   1.21   0.93   0.65
+    20.0 MHz      6.301       0.107       0.429       0.046       3.856       5.778     4.02   0.43   0.92   0.61
+   -> results/ladder6/compare_fit_mc.png
+
+== Nesting-consistent optimisation of the capacity (variant fit_mc, E = 1 mV/m, 2 random starts, 300 evaluations per start, 2 rounds) ==
+   B =    1 MHz  4L   C* =   16.695 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.897
+   B =    1 MHz  5L   C* =   12.720 Mbit/s; controls (MHz) O_aux34=40 D_aux34=-9.85 O_LO45=28.1 D_LO45=7.38
+   B =    1 MHz  6La  C* =   12.720 Mbit/s; controls (MHz) O_aux34=40 D_aux34=-9.38 O_LO45=26.7 D_LO45=7.91 O_dress56=0.000147 D_dress56=-2.7e-10
+   B =    1 MHz  6Lb  C* =   12.494 Mbit/s; controls (MHz) O_aux34=39.3 D_aux34=-1.09 O_aux45=2.02 D_aux45=9.46 O_LO56=16.7 D_LO56=-3.78
+   B =    1 MHz  5Lc  C* =   16.695 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.897 O_dress45=0.0001 D_dress45=-30
+   B =    1 MHz  6Lc  C* =   16.695 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.897 O_dress45=0.0001 D_dress45=-30 O_dress56=0.000104 D_dress56=8.66e-12
+   B =    5 MHz  4L   C* =   75.796 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.894
+   B =    5 MHz  5L   C* =   60.529 Mbit/s; controls (MHz) O_aux34=37.5 D_aux34=-0.322 O_LO45=5.23 D_LO45=16
+   B =    5 MHz  6La  C* =   62.625 Mbit/s; controls (MHz) O_aux34=40 D_aux34=-2.24 O_LO45=4.63 D_LO45=17.8 O_dress56=0.0001 D_dress56=-2.08e-09
+   B =    5 MHz  6Lb  C* =   52.786 Mbit/s; controls (MHz) O_aux34=40 D_aux34=-3.88 O_aux45=9.21 D_aux45=-7.09 O_LO56=40 D_LO56=-13.3
+   B =    5 MHz  5Lc  C* =   76.190 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.913 O_dress45=0.856 D_dress45=17.8
+   B =    5 MHz  6Lc  C* =   76.271 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.968 O_dress45=0.867 D_dress45=17.8 O_dress56=0.0001 D_dress56=5.29e-10
+   B =   20 MHz  4L   C* =  194.136 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.894
+   B =   20 MHz  5L   C* =  148.174 Mbit/s; controls (MHz) O_aux34=37.1 D_aux34=-0.641 O_LO45=11.4 D_LO45=7.47
+   B =   20 MHz  6La  C* =  152.606 Mbit/s; controls (MHz) O_aux34=34.3 D_aux34=1.97 O_LO45=15.9 D_LO45=-16.4 O_dress56=40 D_dress56=8.41
+   B =   20 MHz  6Lb  C* =   90.042 Mbit/s; controls (MHz) O_aux34=31.1 D_aux34=0.666 O_aux45=22.7 D_aux45=-12.7 O_LO56=34.2 D_LO56=-6.97
+   B =   20 MHz  5Lc  C* =  194.136 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.894 O_dress45=0.0001 D_dress45=-14.6
+   B =   20 MHz  6Lc  C* =  194.136 Mbit/s; controls (MHz) O_LO34=40 D_LO34=-0.894 O_dress45=0.0001 D_dress45=-15.3 O_dress56=0.000105 D_dress56=-2.48e-12
+   optimum-to-optimum ratios (child/parent = gain of the extra level(s)):
+     B =    1 MHz: 5L/4L = 0.76 | 6La/5L = 1.000, 6Lb/5L = 0.98 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000, 6Lc/4L = 1.000 | best 6-level / best other = 1.000
+     B =    5 MHz: 5L/4L = 0.80 | 6La/5L = 1.035, 6Lb/5L = 0.87 | 5Lc/4L = 1.005, 6Lc/5Lc = 1.001, 6Lc/4L = 1.006 | best 6-level / best other = 1.001
+     B =   20 MHz: 5L/4L = 0.76 | 6La/5L = 1.030, 6Lb/5L = 0.61 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000, 6Lc/4L = 1.000 | best 6-level / best other = 1.000
+
+######## fitted parameter set 'fit_harn': Harnessing set: Omega_p 8, Omega_c 1 MHz, gamma 5.2 MHz/3.9 kHz/1.7 kHz (cascade), mu12 2.5 e a0, P_in 20.7 uW, pi chain (48P-48S 1041, 48S-48P1/2 765 e a0, ARC), L x N0 scaled by s = 0.188 fitted to Fig. 6(a) (L_eff = 1.88 mm) ########
+
+== Random screening (same cell, lasers, ARC decays, read-out, MW limits) ==
+   MW Rabi in [0.1, 40] MHz (log-uniform), |Delta| <= 30 MHz; read-out BCOD opt phase
+   [fit_harn] 4L: 600 points in 10 s
+   [fit_harn] 5L: 2500 points in 58 s
+   [fit_harn] 6La: 4000 points in 155 s
+   [fit_harn] 6Lb: 4000 points in 141 s
+   [fit_harn] 5Lc: 2500 points in 61 s
+   [fit_harn] 6Lc: 4000 points in 147 s
+
+== Comparison of the architectures (best of the random screening) ==
+
+   --- physics variant: fit_harn (gamma_transit/2pi = 0 kHz, L = 0.188495 cm) ---
+   best DC kappa_E (m/V) with flat (+-3 dB) band >= target
+   target            4L          5L         6La         6Lb         5Lc         6Lc
+     0.5 MHz  6.300e-02   2.394e-03   5.338e-03   1.654e-03   5.026e-02   4.971e-02
+     1.0 MHz  6.300e-02   1.237e-03   5.338e-03   1.654e-03   5.026e-02   4.971e-02
+     2.0 MHz  3.771e-02   1.237e-03   5.338e-03   1.654e-03   5.026e-02   4.971e-02
+     5.0 MHz  2.426e-02   2.038e-04   2.020e-04   7.109e-10   2.228e-02   2.455e-02
+    10.0 MHz          -           -           -           -           -           -
+    20.0 MHz          -           -           -           -           -           -
+   shot-noise-limited capacity (Mbit/s), signal field E = 1 mV/m, best operating point per B
+   B                 4L          5L         6La         6Lb         5Lc         6Lc   6La/5L 6Lb/5L 6Lc/4L 5Lc/4L
+     0.5 MHz      3.944       2.503       2.293       1.669       3.939       3.937     0.92   0.67   1.00   1.00
+     1.0 MHz      5.461       2.702       1.907       1.395       5.467       5.456     0.71   0.52   1.00   1.00
+     2.0 MHz      5.999       2.080       1.508       1.143       5.730       6.002     0.72   0.55   1.00   0.96
+     5.0 MHz      7.060       3.275       3.535       2.548       8.165       7.779     1.08   0.78   1.10   1.16
+    10.0 MHz      8.150       3.425       4.977       1.909       9.244      11.250     1.45   0.56   1.38   1.13
+    20.0 MHz     12.613       2.624       4.319       1.383      10.427      11.215     1.65   0.53   0.89   0.83
+   shot-noise-limited capacity (Mbit/s), signal field E = 0.01 mV/m, best operating point per B
+   B                 4L          5L         6La         6Lb         5Lc         6Lc   6La/5L 6Lb/5L 6Lc/4L 5Lc/4L
+     0.5 MHz      0.043       0.015       0.006       0.020       0.066       0.091     0.39   1.30   2.12   1.54
+     1.0 MHz      0.023       0.007       0.003       0.010       0.057       0.053     0.40   1.36   2.25   2.43
+     2.0 MHz      0.012       0.003       0.003       0.005       0.032       0.101     0.78   1.48   8.16   2.60
+     5.0 MHz      0.147       0.006       0.004       0.003       0.195       0.216     0.71   0.46   1.47   1.33
+    10.0 MHz      0.080       0.003       0.005       0.002       0.108       0.198     1.73   0.74   2.46   1.34
+    20.0 MHz      0.042       0.001       0.003       0.001       0.057       0.105     1.73   0.41   2.51   1.35
+   -> results/ladder6/compare_fit_harn.png
+
+== Nesting-consistent optimisation of the capacity (variant fit_harn, E = 1 mV/m, 2 random starts, 300 evaluations per start, 2 rounds) ==
+   B =    1 MHz  4L   C* =    5.563 Mbit/s; controls (MHz) O_LO34=6.29 D_LO34=-1.31e-08
+   B =    1 MHz  5L   C* =    3.184 Mbit/s; controls (MHz) O_aux34=7.27 D_aux34=2.53 O_LO45=0.54 D_LO45=-5.68
+   B =    1 MHz  6La  C* =    3.184 Mbit/s; controls (MHz) O_aux34=7.27 D_aux34=2.53 O_LO45=0.54 D_LO45=-5.68 O_dress56=0.0001 D_dress56=2.79e-11
+   B =    1 MHz  6Lb  C* =    3.222 Mbit/s; controls (MHz) O_aux34=13.9 D_aux34=12.3 O_aux45=2.76 D_aux45=-17.3 O_LO56=3.6 D_LO56=-0.0499
+   B =    1 MHz  5Lc  C* =    5.563 Mbit/s; controls (MHz) O_LO34=6.29 D_LO34=-1.24e-08 O_dress45=0.0001 D_dress45=30
+   B =    1 MHz  6Lc  C* =    5.563 Mbit/s; controls (MHz) O_LO34=6.29 D_LO34=-1.3e-08 O_dress45=0.0001 D_dress45=30 O_dress56=0.0001 D_dress56=3.71e-14
+   B =    5 MHz  4L   C* =    8.948 Mbit/s; controls (MHz) O_LO34=2.3 D_LO34=3.88
+   B =    5 MHz  5L   C* =    7.599 Mbit/s; controls (MHz) O_aux34=5.2 D_aux34=0.307 O_LO45=6.18 D_LO45=-0.223
+   B =    5 MHz  6La  C* =    7.599 Mbit/s; controls (MHz) O_aux34=5.2 D_aux34=0.306 O_LO45=6.18 D_LO45=-0.223 O_dress56=0.0001 D_dress56=3.78e-11
+   B =    5 MHz  6Lb  C* =    6.620 Mbit/s; controls (MHz) O_aux34=3.5 D_aux34=-2.21 O_aux45=6.96 D_aux45=3.77 O_LO56=1.43 D_LO56=1.1
+   B =    5 MHz  5Lc  C* =    9.115 Mbit/s; controls (MHz) O_LO34=2.28 D_LO34=3.89 O_dress45=0.0789 D_dress45=4.38e-10
+   B =    5 MHz  6Lc  C* =   10.927 Mbit/s; controls (MHz) O_LO34=1.68 D_LO34=4.1 O_dress45=0.275 D_dress45=5.35e-10 O_dress56=0.0001 D_dress56=-1.53e-10
+   B =   20 MHz  4L   C* =   13.144 Mbit/s; controls (MHz) O_LO34=5.58 D_LO34=14.5
+   B =   20 MHz  5L   C* =   11.780 Mbit/s; controls (MHz) O_aux34=14.4 D_aux34=-3.35 O_LO45=23.6 D_LO45=4.76
+   B =   20 MHz  6La  C* =   11.997 Mbit/s; controls (MHz) O_aux34=14.6 D_aux34=-3.3 O_LO45=23.5 D_LO45=4.62 O_dress56=0.000813 D_dress56=-19.4
+   B =   20 MHz  6Lb  C* =    3.671 Mbit/s; controls (MHz) O_aux34=9.91 D_aux34=22.9 O_aux45=17 D_aux45=-22.7 O_LO56=2.78 D_LO56=4.21
+   B =   20 MHz  5Lc  C* =   16.054 Mbit/s; controls (MHz) O_LO34=5.98 D_LO34=13.1 O_dress45=4.88 D_dress45=-3.37
+   B =   20 MHz  6Lc  C* =   16.321 Mbit/s; controls (MHz) O_LO34=5.67 D_LO34=13.2 O_dress45=4.97 D_dress45=-3.32 O_dress56=0.0001 D_dress56=1.7e-10
+   optimum-to-optimum ratios (child/parent = gain of the extra level(s)):
+     B =    1 MHz: 5L/4L = 0.57 | 6La/5L = 1.000, 6Lb/5L = 1.01 | 5Lc/4L = 1.000, 6Lc/5Lc = 1.000, 6Lc/4L = 1.000 | best 6-level / best other = 1.000
+     B =    5 MHz: 5L/4L = 0.85 | 6La/5L = 1.000, 6Lb/5L = 0.87 | 5Lc/4L = 1.019, 6Lc/5Lc = 1.199, 6Lc/4L = 1.221 | best 6-level / best other = 1.199
+     B =   20 MHz: 5L/4L = 0.90 | 6La/5L = 1.018, 6Lb/5L = 0.31 | 5Lc/4L = 1.221, 6Lc/5Lc = 1.017, 6Lc/4L = 1.242 | best 6-level / best other = 1.017

@@ -1,0 +1,95 @@
+
+== Model checks: Hamiltonian (6), Lindblad (9), steady state ==
+[MATCH] density matrix validity (50 random points) | paper: - | sim: herm 9.7e-11, trace 2.2e-16, min eig 0.0e+00, residual 1.1e-16
+[MATCH] Omega_z = 0 -> degenerate (|5> dark, no decay) | paper: - | sim: sv ratio 3.2e-17, flagged=True
+[INFO] reduction 5->4 levels as Omega_z->0+ (eq. 9: no Rydberg decay) | paper: - | sim: max |rho21_5 - rho21_4|/|rho21_4| = 0.99 (20 random points) | discontinuous: a tiny Omega_z redistributes the trapped population (relaxation time -> inf)
+[MATCH] same with Rydberg decay 2pi x 3 kHz | paper: - | sim: max 3.8e-07 | continuous limit recovered -> 5-level H/solver consistent with the 4-level model
+[INFO] slowest relaxation rates of L (Fig.7 baseline) | paper: ~1 us response [30],[31] | sim: 416, 1814, 1814 Hz | no decay of |3>-|5> => kHz-scale modes; settling to the steady state of (10) takes ~ms
+
+== Closed form (10) + Appendix B vs master equation ==
+[INFO] sign convention of (10) | paper: rho21 | sim: (10) = conj(rho21_core): median |(10) - rho21_core|/|rho21| = 1.84 | paper's rho21 = <1|rho|2>; absorption <-> Im rho21 > 0, so exp(-kpL Im chi) in (11) with chi = C rho21 (C<0) would AMPLIFY (OPEN_ISSUES M3); the code uses the physical sign
+[MISMATCH] (10) with eq.(53) printed | paper: exact | sim: median 1.4e-03, max 6.0e+02 | as printed (Delta_s := Delta_x)
+[MISMATCH] (10) with eq.(53) degree | paper: exact | sim: median 1.2e-03, max 2.3e+01 | 4 inhomogeneous terms Dc^4 -> Dc^5
+[MATCH] (10) with eq.(53) corrected | paper: exact | sim: median 1.9e-14, max 6.9e-10 | + duplicate -64 Dc^2 Dx^2 Oa^2 Op^2 removed + missing +32 Dc^4 Oc^2 Op^2
+   (46)-(52) [o1..o6 bar, o1, o2] are exact (relative error < 1e-12); Delta_s = Delta_x confirmed.
+   -> results/mcraqr/eq10_vs_master_equation.png
+
+== Sec. V-A: Rabi frequencies from laser powers ==
+[MISMATCH] Omega_p from 3.8 uW, 1.7 mm (repo mu12 = 4.5022 e a0) | paper: 10 MHz | sim: 2.89 MHz (Gaussian peak) / 2.05 MHz (flat top) | factor 3.5; mu12 not given in the paper
+[MISMATCH] Omega_p from 3.8 uW, 1.7 mm (D2 reduced 4.4837 e a0 / sqrt(3)) | paper: 10 MHz | sim: 1.66 MHz (Gaussian peak) / 1.18 MHz (flat top) | factor 6.0; mu12 not given in the paper
+   mu12 that would give 10 MHz: 15.6 e a0 (Cs D2 max ~4.5 e a0)
+   C = -2 N0 mu12^2/(eps0 hbar Omega_p) = -2.429e-03;  kp L |C| = 1791  (L = 10 cm)
+
+== Figs. 7/8: |kappa_m| trends (shape only; prefactor of (19) needs Fp, U0, Pl, Ae, eta) ==
+[UNVERIFIABLE] Fig.7 kappa vs Oa (large detuning) | paper: peak ~6-7 MHz | sim: argmax 3.96 MHz, 1.0 turning points | baseline {'Oa': 6.0, 'Da': 20.0, 'Oy': 10.0} (class D); Delta_c = Delta_x = 0
+[UNVERIFIABLE] Fig.7 kappa vs Oy (large detuning) | paper: flat, then drop above ~15 MHz (min ~36) | sim: argmax 13.99 MHz, 1.0 turning points | baseline {'Oa': 6.0, 'Da': 20.0, 'Oy': 10.0} (class D); Delta_c = Delta_x = 0
+[UNVERIFIABLE] Fig.7 kappa vs Da (large detuning) | paper: peak ~20-25 MHz | sim: argmax 0.85 MHz, 2.0 turning points | baseline {'Oa': 6.0, 'Da': 20.0, 'Oy': 10.0} (class D); Delta_c = Delta_x = 0
+   -> results/mcraqr/fig7_kappa_large_detuning.png
+[UNVERIFIABLE] Fig.8 kappa vs Oa (small detuning) | paper: monotonic increase | sim: argmax 0.73 MHz, 2.0 turning points | baseline {'Oa': 1.8, 'Da': 0.6, 'Oy': 2.2} (class D); Delta_c = Delta_x = 0
+[UNVERIFIABLE] Fig.8 kappa vs Oy (small detuning) | paper: peak ~2.2 MHz | sim: argmax 1.63 MHz, 3.0 turning points | baseline {'Oa': 1.8, 'Da': 0.6, 'Oy': 2.2} (class D); Delta_c = Delta_x = 0
+[UNVERIFIABLE] Fig.8 kappa vs Da (small detuning) | paper: monotonic decrease from 0 | sim: argmax 0.82 MHz, 3.0 turning points | baseline {'Oa': 1.8, 'Da': 0.6, 'Oy': 2.2} (class D); Delta_c = Delta_x = 0
+   -> results/mcraqr/fig8_kappa_small_detuning.png
+[MATCH] kappa vs B | paper: 4e9 at B=1 -> 0.4e9 at B=100 (Fig.7/8) | sim: 1/sqrt(B): factor 10 | pure prefactor of (19)
+[APPROXIMATE] kappa_uniform / kappa_nonuniform | paper: 0.89e9/1.14e9 = 0.78 (Figs.7-8) | sim: sqrt(B_nu/B_u) | implies B_u/B_nu ~ 1.6 (e.g. 20 vs 12 lines); B values are not stated
+
+== Fig. 6: instantaneous bandwidth (linear response of the master equation) ==
+   4-level LO 1.0 MHz                : first -3 dB at     565.3 kHz | flat (+-3 dB) up to     589.2 kHz
+   4-level LO 3.0 MHz                : first -3 dB at     679.5 kHz | flat (+-3 dB) up to     697.0 kHz
+   4-level LO 5.0 MHz                : first -3 dB at    4464.8 kHz | flat (+-3 dB) up to    4680.3 kHz
+   5-level large (opt LO phase)      : first -3 dB at   17876.6 kHz | flat (+-3 dB) up to    3537.1 kHz
+   5-level large (paper LO phase)    : first -3 dB at   18464.2 kHz | flat (+-3 dB) up to    5536.6 kHz
+   5-level small (opt LO phase)      : first -3 dB at       7.6 kHz | flat (+-3 dB) up to       7.9 kHz
+   5-level small (paper LO phase)    : first -3 dB at   11535.6 kHz | flat (+-3 dB) up to       2.4 kHz
+[APPROXIMATE] conventional RAQR 3-dB bandwidth | paper: ~700 kHz | sim: 680 kHz (LO 3 MHz), 565 kHz (LO 1 MHz) | 4-level, gamma2 only, absorption quadrature (Re chi' = 0 at resonance)
+   4-level LO scan (MHz -> flat-band MHz): 0.5:0.45 1:0.59 2:0.62 3:0.70 4:0.87 5:4.68 6:4.18 8:2.02 10:1.53
+[INFO] 4-level bandwidth depends on the LO strength | paper: ~700 kHz (LO not stated) | sim: flat band 0.45-4.68 MHz for Omega_LO/2pi = 0.5-10 MHz | a fair 4- vs 5-level comparison must state the LO; strong LO (AT regime) also widens the 4-level response
+[APPROXIMATE] 5-level 3-dB bandwidth over 100 operating points (opt LO phase) | paper: MC-RAQR 9.2 / 14.7 MHz | sim: first -3 dB: median 8.34, max 17.9 MHz at (Oa,Da,Oy)=(6, 20, 10) MHz; flat +-3 dB: median 2.14, max 10.3 MHz | 5-level response extends to dressed-state resonances (MHz), with peaking; vs 4-level 0.57-0.68 MHz
+   normalized power -3 dB at signal bandwidth 1.87 MHz  [4-level LO 3.0 MHz]
+   normalized power -3 dB at signal bandwidth inf MHz  [5-level large (opt LO phase)]
+   normalized power -3 dB at signal bandwidth 0.05 MHz  [5-level small (opt LO phase)]
+   normalized power -3 dB at signal bandwidth inf MHz  [5-level large (paper LO phase)]
+   -> results/mcraqr/fig6_bandwidth.png
+[MISMATCH] uniform vs non-uniform MFC bandwidth | paper: 9.2 vs 14.7 MHz (text also: >16 MHz, 28x) | sim: identical normalized response (B only scales kappa by 1/sqrt(B)) | with disjoint data bands the IF span is >= the signal bandwidth for ANY comb (OPEN_ISSUES M6)
+
+== Fig. 5: Lemma 1 approximation error (Appendix A) ==
+   (a) ratio -> error%: 1e-06:4.7e-05 3e-06:0.00015 1e-05:0.00046 3e-05:0.0015 1e-04:0.0046 3e-04:0.015 1e-03:0.046 3e-03:0.15 1e-02:0.46 3e-02:1.4 1e-01:4.3 3e-01:12 1e+00:28 3e+00:51
+   (b) f_rep(MHz) -> error%: 0.02:0.037 0.034:0.038 0.058:0.049 0.098:0.054 0.17:0.066 0.29:0.071 0.48:0.067 0.82:0.049 1.4:0.0047 2.4:0.0047 4.1:0.0046 6.9:0.0046 12:0.0046 20:0.0045
+   -> results/mcraqr/fig5_lemma1_error.png
+[MATCH] Fig.5(a) error at sum Px << Py | paper: ~0 | sim: 4.7e-05 %
+[APPROXIMATE] Fig.5(a) error at sum Px ~ Py | paper: ~50 % | sim: 28.5 % (ratio 1.00) | error definition of the paper not given: mean |exact-approx|/mean exact after low-pass
+[MATCH] Fig.5(b) error below / above the 3-dB bandwidth | paper: mismatch / zero | sim: 5.25e-02 % / 4.59e-03 %
+[MISMATCH] 3-dB bandwidth marked in Fig.5(b) | paper: ~0.6 MHz | sim: Fig.6 claims 9.2/14.7 MHz for MC-RAQR | internal: Fig.5(b) uses a conventional-RAQR-like bandwidth (OPEN_ISSUES M7)
+
+== Fig. 9: capacity (28) vs signal bandwidth ==
+   SNR per subcarrier inverted from Fig.9 at 0.5 MHz: 48.2 dB
+   -> results/mcraqr/fig9_capacity.png
+[MISMATCH] MC-RAQR capacity at 18 MHz | paper: ~124 Mbps (non-uniform), ~113 (uniform) | sim: 213 Mbps (ideal bound 195) | one point (0.5 MHz) calibrated from Fig.9, rest predicted with SNR ~ 1/B_i; peaking of the 5-level response gives > ideal. Model-dependent (P_c scaling not stated)
+[MISMATCH] conventional RAQR capacity at 18 MHz | paper: ~48 Mbps (saturates) | sim: 99 Mbps | trend (diminishing return) reproduced, level 2x higher
+[MISMATCH] Fig.9 non-uniform at 18 MHz from Fig.6 roll-off (-3.3 dB) + Fig.9 at 0.5 MHz | paper: ~124 Mbps | sim: 175 Mbps | Fig.6 and Fig.9 are not mutually consistent under (26)-(28) with noise ~ B_i
+[UNVERIFIABLE] classical RF receiver (110x lower) | paper: ~1 Mbps | sim: needs P_c, beta_i, A_e, kappa prefactor (not given)
+
+== Theorem 2 / Corollary 1: CRB (40), (41) vs numerical FIM (39) ==
+[MATCH] (40) and (41) vs numerical FIM (i = 1..N, m = 1..M, alpha known) | paper: - | sim: max rel diff 6.7e-16
+[INFO] CRB with i = 0..N-1 (indexing of (1), (28)) | paper: - | sim: CRB(theta) x0.86, CRB(r) x1.17 | (40) depends on the index origin because alpha_k is treated as known
+[INFO] CRB with alpha_k unknown (nuisance) | paper: - | sim: CRB(theta) x1.83, CRB(r) x1.75; origin-invariant: 9e-16 | alpha~_k = alpha_k exp(-j4pi f_c r_k/c) cannot be known -> (40) is optimistic (OPEN_ISSUES M9)
+
+== Fig. 10: MUSIC AoA RMSE vs number of sensors (trend only) ==
+   SNR -10 dB: RMSE(deg) M8:16.2 M16:10.5 M24:7.05 M32:0.783 M40:0.0772 M48:0.0524 M56:0.0386 M64:0.0397
+   SNR +0 dB: RMSE(deg) M8:13.7 M16:7.55 M24:1.89 M32:0.0484 M40:0.0204 M48:0.0168 M56:0.0139 M64:0.0106
+   SNR +10 dB: RMSE(deg) M8:13 M16:8.4 M24:0.0609 M32:0.0146 M40:0.00725 M48:0.00548 M56:0.00316 M64:0.00329
+   -> results/mcraqr/fig10_aoa_rmse.png
+[APPROXIMATE] Fig.10 RMSE decreases with M; resolution threshold for 4 targets 3-4 deg apart | paper: steep drop M~25-45 | sim: threshold where the beamwidth ~ 2/M rad falls below the separation (see figure) | absolute RMSE needs the SNR (kappa prefactor) -> UNVERIFIABLE
+
+== Fig. 11: range estimation vs bandwidth; ambiguity c/(2 df) ==
+   Bs    1 MHz: c/(2df) =  1499.0 m | RMSE window     6.48 m | RMSE unambiguous-search     6.49 m
+   Bs    2 MHz: c/(2df) =   749.5 m | RMSE window     3.98 m | RMSE unambiguous-search     3.98 m
+   Bs    4 MHz: c/(2df) =   374.7 m | RMSE window     1.65 m | RMSE unambiguous-search   374.72 m
+   Bs    6 MHz: c/(2df) =   249.8 m | RMSE window     0.56 m | RMSE unambiguous-search   499.65 m
+   Bs    8 MHz: c/(2df) =   187.4 m | RMSE window   108.83 m | RMSE unambiguous-search   562.11 m
+   Bs   10 MHz: c/(2df) =   149.9 m | RMSE window   112.44 m | RMSE unambiguous-search   565.85 m
+   Bs   12 MHz: c/(2df) =   124.9 m | RMSE window   109.08 m | RMSE unambiguous-search   595.80 m
+   Bs   14 MHz: c/(2df) =   107.1 m | RMSE window   105.06 m | RMSE unambiguous-search   591.31 m
+   Bs   16 MHz: c/(2df) =    93.7 m | RMSE window   109.35 m | RMSE unambiguous-search   610.75 m
+   -> results/mcraqr/fig11_range_rmse.png
+[MISMATCH] range ambiguity c/(2 df), df = Bs/N | paper: targets at 580-710 m, RMSE ~0.3-1 m up to 16 MHz | sim: 94 m at 16 MHz; unambiguous only for Bs < 2.1 MHz | paper's RMSE requires an extra range prior / different df (OPEN_ISSUES M8)
+[MATCH] range resolution c/(2B) of the conventional RAQR at 700 kHz | paper: 214 m | sim: 214 m
